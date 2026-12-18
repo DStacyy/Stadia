@@ -91,7 +91,6 @@ private fun SpointApp() {
     val language by settingsStore.language.collectAsState()
     val voiceCoachEnabled by settingsStore.voiceCoachEnabled.collectAsState()
     val countdownSeconds by settingsStore.countdownSeconds.collectAsState()
-    val recordRoutePolyline by settingsStore.recordRoutePolyline.collectAsState()
 
     val strings = remember(language) { AppStringsProvider.get(language) }
     val taglineSeed = remember { kotlin.random.Random.nextInt(1000) }
@@ -485,7 +484,6 @@ private fun SpointApp() {
                         themeMode = themeMode,
                         sensitivity = sensitivity,
                         voiceCoachEnabled = voiceCoachEnabled,
-                        recordRoutePolyline = recordRoutePolyline,
                         currentVersionName = currentVersion,
                         latestRelease = latestRelease,
                         isCheckingUpdate = isCheckingUpdate,
@@ -496,7 +494,6 @@ private fun SpointApp() {
                         onSelectTheme = { settingsStore.setThemeMode(it) },
                         onSelectSensitivity = { settingsStore.setSensitivity(it) },
                         onToggleVoiceCoach = { settingsStore.setVoiceCoachEnabled(it) },
-                        onToggleRecordRoute = { settingsStore.setRecordRoutePolyline(it) },
                         onCheckForUpdate = { triggerCheckUpdate(silent = false) },
                         onInstallUpdate = { rel -> startApkDownload(rel) },
                         onExportHistory = {

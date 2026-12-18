@@ -53,7 +53,6 @@ fun SettingsScreen(
     themeMode: ThemeMode,
     sensitivity: AutoSwitchSensitivity,
     voiceCoachEnabled: Boolean,
-    recordRoutePolyline: Boolean,
     currentVersionName: String,
     latestRelease: ReleaseInfo?,
     isCheckingUpdate: Boolean,
@@ -64,7 +63,6 @@ fun SettingsScreen(
     onSelectTheme: (ThemeMode) -> Unit,
     onSelectSensitivity: (AutoSwitchSensitivity) -> Unit,
     onToggleVoiceCoach: (Boolean) -> Unit,
-    onToggleRecordRoute: (Boolean) -> Unit,
     onCheckForUpdate: () -> Unit,
     onInstallUpdate: (ReleaseInfo) -> Unit,
     onExportHistory: () -> Unit,
@@ -117,61 +115,35 @@ fun SettingsScreen(
             }
         }
 
-        // Voice Guide & Route Polyline Toggles
+        // Voice Guide Toggle
         Card(
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = strings.voiceCoach,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = strings.voiceCoachDesc,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Switch(
-                        checked = voiceCoachEnabled,
-                        onCheckedChange = onToggleVoiceCoach
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = strings.voiceCoach,
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = strings.voiceCoachDesc,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-
-                HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = strings.routeRecordTitle,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = strings.routeRecordDesc,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Switch(
-                        checked = recordRoutePolyline,
-                        onCheckedChange = onToggleRecordRoute
-                    )
-                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Switch(
+                    checked = voiceCoachEnabled,
+                    onCheckedChange = onToggleVoiceCoach
+                )
             }
         }
 

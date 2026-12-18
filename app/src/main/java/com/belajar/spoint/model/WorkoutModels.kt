@@ -41,11 +41,6 @@ enum class AutoSwitchSensitivity(
     RELAXED(7, 1.3f)
 }
 
-data class RoutePoint(
-    val latitude: Double,
-    val longitude: Double
-)
-
 data class KmSplit(
     val kmIndex: Int,
     val durationSeconds: Long,
@@ -68,8 +63,7 @@ data class WorkoutSession(
     val splits: List<KmSplit>,
     val funFactText: String,
     val funFactCategory: String,
-    val steps: Int = 0,
-    val routePoints: List<RoutePoint> = emptyList()
+    val steps: Int = 0
 )
 
 data class PersonalBests(
@@ -96,6 +90,5 @@ data class LiveWorkoutSnapshot(
     val steps: Int = 0,
     val gpsAccuracyMeters: Float? = null,
     val gpsReady: Boolean = false,
-    val splits: List<KmSplit> = emptyList(),
-    val routePoints: List<RoutePoint> = emptyList()
+    val splits: List<KmSplit> = emptyList()
 )

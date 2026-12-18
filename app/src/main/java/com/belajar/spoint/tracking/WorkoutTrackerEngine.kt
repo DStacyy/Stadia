@@ -22,7 +22,6 @@ import com.belajar.spoint.data.WorkoutDatabaseHelper
 import com.belajar.spoint.model.AppLanguage
 import com.belajar.spoint.model.KmSplit
 import com.belajar.spoint.model.LiveWorkoutSnapshot
-import com.belajar.spoint.model.RoutePoint
 import com.belajar.spoint.model.SportType
 import com.belajar.spoint.model.WorkoutSession
 import com.belajar.spoint.model.WorkoutState
@@ -68,7 +67,6 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
     private var continuousAutoPauseSeconds: Long = 0L
 
     private val completedSplits = mutableListOf<KmSplit>()
-    private val recordedRoutePoints = mutableListOf<RoutePoint>()
 
     private val gravity = FloatArray(3)
     private var usingRawAccel = false
@@ -263,7 +261,6 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
         continuousAutoPauseSeconds = 0L
         _longAutoPauseTriggered.value = false
         completedSplits.clear()
-        recordedRoutePoints.clear()
 
         _snapshot.value = LiveWorkoutSnapshot(
             sportType = sportType,
@@ -347,10 +344,6 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
             (current.distanceMeters / 1000.0) / (current.movingSeconds / 3600.0)
         } else 0.0
 
-        val simplifiedRoute = if (recordedRoutePoints.size >= 2) {
-            RouteSmoother.simplifyDouglasPeucker(recordedRoutePoints, epsilonMeters = 5.0)
-        } else emptyList()
-
         val funFact = FunFactProvider.generate(current.distanceMeters, settingsStore.language.value)
         val session = WorkoutSession(
             title = Formatters.defaultSessionTitle(
@@ -369,8 +362,7 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
             splits = finalSplits,
             funFactText = funFact.text,
             funFactCategory = funFact.category,
-            steps = stepCalculator.sessionSteps,
-            routePoints = simplifiedRoute
+            steps = stepCalculator.sessionSteps
         )
 
         val insertedId = dbHelper.insertSession(session)
@@ -428,10 +420,11 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
             } else true
 
             if (hasActivityPerm) {
-                val counter = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER)
-                    ?: sensorManager.getDefaultSensor(Sensor.TYPE_STEP_DETECTOR)
-                if (counter != null) {
-                    sensorManager.registerListener(stepListener, counter, SensorManager.SENSOR_DELAY_NORMAL)
+                // Prefer TYPE_STEP_DETECTOR for immediate per-step response, fallback to TYPE_STEP_COUNTER
+                val stepSensor = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_DETECTOR)
+                    ?: sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER)
+                if (stepSensor != null) {
+                    sensorManager.registerListener(stepListener, stepSensor, SensorManager.SENSOR_DELAY_NORMAL)
                     isStepListening = true
                 }
             }
@@ -551,13 +544,6 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
             return
         }
 
-        if (settingsStore.recordRoutePolyline.value) {
-            val candidatePoint = RoutePoint(location.latitude, location.longitude)
-            if (RouteSmoother.shouldAcceptRoutePoint(recordedRoutePoints.lastOrNull(), candidatePoint, accuracy)) {
-                recordedRoutePoints.add(candidatePoint)
-            }
-        }
-
         if (update.addedDistanceMeters > 0.0) {
             if (update.newSplits.isNotEmpty()) {
                 completedSplits.addAll(update.newSplits)
@@ -575,8 +561,7 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
                     distanceMeters = update.totalDistanceMeters,
                     currentSpeedKmh = update.currentSpeedKmh,
                     maxSpeedKmh = update.maxSpeedKmh,
-                    splits = completedSplits.toList(),
-                    routePoints = recordedRoutePoints.toList()
+                    splits = completedSplits.toList()
                 )
             }
         } else if (update.currentSpeedKmh > 0.0) {

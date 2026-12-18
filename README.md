@@ -4,7 +4,7 @@
 
 ---
 
-## Fitur Utama (`v1.3.0`)
+## Fitur Utama (`v1.3.1`)
 
 - **3 Mode Olahraga Sejajar**:
   - **Bersepeda** (`km/j`) dengan *grace period* 12 detik di awal sesi.
@@ -30,8 +30,6 @@
 - **Riwayat, Rekor Pribadi & Backup JSON**:
   - Ringkasan 7 hari terakhir dan **Rekor Pribadi** (*Personal Best*: Jarak Terjauh, Kecepatan Maks, 1 KM Tercepat).
   - **Ekspor & Impor `.json`** anti-duplikat agar riwayat aman saat pindah perangkat atau update aplikasi.
-- **Route Polyline (Opsional, Full Offline)**:
-  - Rekam lintasan perjalanan dengan filter anti-noise dan penyederhanaan **Douglas-Peucker**, digambar di atas kanvas grid kotak-kotak matematika pada **Ringkasan Sesi**, thumbnail mini **Riwayat**, serta toggle siluet rute di **Overlay Foto**.
 - **In-App Update Checker (Opsional via GitHub Releases)**:
   - Mengecek pembaruan dari GitHub Releases lengkap dengan ringkasan *What's New*, klasifikasi update kecil vs besar (dengan pengingat *Ekspor JSON*), dan tombol *Update Now* (tanpa memaksa).
 - **Dwibahasa & Tema Hijau Pastel**:

@@ -65,7 +65,6 @@ import com.belajar.spoint.data.SpointStrings
 import com.belajar.spoint.model.AppLanguage
 import com.belajar.spoint.model.SportType
 import com.belajar.spoint.model.WorkoutSession
-import com.belajar.spoint.ui.components.RouteGridCanvas
 import com.belajar.spoint.ui.components.SplitsBarChart
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -294,33 +293,6 @@ fun SummaryScreen(
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.primary
-                    )
-                }
-            }
-        }
-
-        if (session.routePoints.size >= 2) {
-            Card(
-                shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(18.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Text(
-                        text = strings.routeCardTitle,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    RouteGridCanvas(
-                        points = session.routePoints,
-                        isMini = false,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(190.dp)
                     )
                 }
             }

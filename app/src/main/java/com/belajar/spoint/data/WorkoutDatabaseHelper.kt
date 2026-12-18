@@ -5,7 +5,6 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import com.belajar.spoint.model.KmSplit
-import com.belajar.spoint.model.RoutePoint
 import com.belajar.spoint.model.SportType
 import com.belajar.spoint.model.WorkoutSession
 import org.json.JSONArray
@@ -61,7 +60,7 @@ class WorkoutDatabaseHelper(context: Context) :
             put(COL_FUN_FACT_TEXT, session.funFactText)
             put(COL_FUN_FACT_CAT, session.funFactCategory)
             put(COL_STEPS, session.steps)
-            put(COL_ROUTE_JSON, encodeRoute(session.routePoints))
+            put(COL_ROUTE_JSON, "[]")
         }
         return db.insert(TABLE_SESSIONS, null, values)
     }
@@ -102,7 +101,6 @@ class WorkoutDatabaseHelper(context: Context) :
                     put("funFactText", s.funFactText)
                     put("funFactCategory", s.funFactCategory)
                     put("steps", s.steps)
-                    put("routePoints", JSONArray(encodeRoute(s.routePoints)))
                 }
             )
         }
@@ -130,7 +128,6 @@ class WorkoutDatabaseHelper(context: Context) :
             if (key in existingKeys) continue
 
             val splitsArr = obj.optJSONArray("splits")?.toString() ?: "[]"
-            val routeArr = obj.optJSONArray("routePoints")?.toString() ?: "[]"
             val session = WorkoutSession(
                 title = obj.optString("title", Formatters.defaultSessionTitle(sport, startMillis)),
                 sportType = sport,
@@ -144,8 +141,7 @@ class WorkoutDatabaseHelper(context: Context) :
                 splits = decodeSplits(splitsArr),
                 funFactText = obj.optString("funFactText", ""),
                 funFactCategory = obj.optString("funFactCategory", "track"),
-                steps = obj.optInt("steps", 0),
-                routePoints = decodeRoute(routeArr)
+                steps = obj.optInt("steps", 0)
             )
             insertSession(session)
             existingKeys.add(key)
@@ -190,7 +186,6 @@ class WorkoutDatabaseHelper(context: Context) :
 
     private fun readCursor(cursor: android.database.Cursor): WorkoutSession {
         val stepsIdx = cursor.getColumnIndex(COL_STEPS)
-        val routeIdx = cursor.getColumnIndex(COL_ROUTE_JSON)
         return WorkoutSession(
             id = cursor.getLong(cursor.getColumnIndexOrThrow(COL_ID)),
             title = cursor.getString(cursor.getColumnIndexOrThrow(COL_TITLE)),
@@ -205,8 +200,7 @@ class WorkoutDatabaseHelper(context: Context) :
             splits = decodeSplits(cursor.getString(cursor.getColumnIndexOrThrow(COL_SPLITS_JSON))),
             funFactText = cursor.getString(cursor.getColumnIndexOrThrow(COL_FUN_FACT_TEXT)),
             funFactCategory = cursor.getString(cursor.getColumnIndexOrThrow(COL_FUN_FACT_CAT)),
-            steps = if (stepsIdx >= 0) cursor.getInt(stepsIdx) else 0,
-            routePoints = if (routeIdx >= 0) decodeRoute(cursor.getString(routeIdx)) else emptyList()
+            steps = if (stepsIdx >= 0) cursor.getInt(stepsIdx) else 0
         )
     }
 
@@ -240,29 +234,6 @@ class WorkoutDatabaseHelper(context: Context) :
                     isPartial = obj.optBoolean("isPartial", false)
                 )
             )
-        }
-        return result
-    }
-
-    private fun encodeRoute(points: List<RoutePoint>): String {
-        val arr = JSONArray()
-        points.forEach { p ->
-            arr.put(
-                JSONObject().apply {
-                    put("lat", p.latitude)
-                    put("lon", p.longitude)
-                }
-            )
-        }
-        return arr.toString()
-    }
-
-    private fun decodeRoute(json: String): List<RoutePoint> {
-        val result = mutableListOf<RoutePoint>()
-        val arr = runCatching { JSONArray(json) }.getOrNull() ?: return result
-        for (i in 0 until arr.length()) {
-            val obj = arr.optJSONObject(i) ?: continue
-            result.add(RoutePoint(obj.getDouble("lat"), obj.getDouble("lon")))
         }
         return result
     }

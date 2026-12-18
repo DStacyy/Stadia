@@ -26,9 +26,6 @@ class SettingsStore private constructor(context: Context) {
     private val _countdownSeconds = MutableStateFlow(prefs.getInt(KEY_COUNTDOWN, 5))
     val countdownSeconds: StateFlow<Int> = _countdownSeconds.asStateFlow()
 
-    private val _recordRoutePolyline = MutableStateFlow(prefs.getBoolean(KEY_RECORD_ROUTE, true))
-    val recordRoutePolyline: StateFlow<Boolean> = _recordRoutePolyline.asStateFlow()
-
     fun setThemeMode(mode: ThemeMode) {
         prefs.edit().putString(KEY_THEME, mode.name).apply()
         _themeMode.value = mode
@@ -53,11 +50,6 @@ class SettingsStore private constructor(context: Context) {
         val safe = seconds.coerceIn(0, 15)
         prefs.edit().putInt(KEY_COUNTDOWN, safe).apply()
         _countdownSeconds.value = safe
-    }
-
-    fun setRecordRoutePolyline(enabled: Boolean) {
-        prefs.edit().putBoolean(KEY_RECORD_ROUTE, enabled).apply()
-        _recordRoutePolyline.value = enabled
     }
 
     fun getDismissedMajorTag(): String = prefs.getString(KEY_DISMISSED_UPDATE_TAG, "") ?: ""
@@ -90,7 +82,6 @@ class SettingsStore private constructor(context: Context) {
         private const val KEY_LANGUAGE = "app_language"
         private const val KEY_VOICE_COACH = "voice_coach_enabled"
         private const val KEY_COUNTDOWN = "countdown_seconds"
-        private const val KEY_RECORD_ROUTE = "record_route_polyline"
         private const val KEY_DISMISSED_UPDATE_TAG = "dismissed_update_tag"
 
         @Volatile
