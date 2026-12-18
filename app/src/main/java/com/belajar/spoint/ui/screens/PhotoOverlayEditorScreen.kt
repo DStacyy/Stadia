@@ -119,6 +119,7 @@ fun PhotoOverlayEditorScreen(
     var centerX by remember { mutableFloatStateOf(0.36f) }
     var centerY by remember { mutableFloatStateOf(0.74f) }
     var measuredBoxSize by remember { mutableStateOf(IntSize.Zero) }
+    var previewWidthDp by remember { mutableFloatStateOf(360f) }
 
     Column(
         modifier = modifier
@@ -184,6 +185,7 @@ fun PhotoOverlayEditorScreen(
                         .clip(RoundedCornerShape(18.dp))
                 ) {
                     val containerMaxWidth = maxWidth
+                    previewWidthDp = containerMaxWidth.value
                     val containerWidthPx = with(LocalDensity.current) { maxWidth.toPx() }
                     val containerHeightPx = with(LocalDensity.current) { maxHeight.toPx() }
                     val fallbackWidthPx = with(LocalDensity.current) { (150.dp * overlayScale).toPx() }
@@ -415,7 +417,8 @@ fun PhotoOverlayEditorScreen(
                                 bitmapState?.let { bmp ->
                                     val saved = PhotoOverlayRenderer.saveToGallery(
                                         context, bmp, session, language, selectedColor.colorArgb,
-                                        backdropStyle, textAlignment, overlayScale, centerX, centerY
+                                        backdropStyle, textAlignment, overlayScale, centerX, centerY,
+                                        previewWidthDp
                                     )
                                     Toast.makeText(
                                         context,
@@ -434,7 +437,8 @@ fun PhotoOverlayEditorScreen(
                                 bitmapState?.let { bmp ->
                                     PhotoOverlayRenderer.renderAndShare(
                                         context, bmp, session, language, selectedColor.colorArgb,
-                                        backdropStyle, textAlignment, overlayScale, centerX, centerY
+                                        backdropStyle, textAlignment, overlayScale, centerX, centerY,
+                                        previewWidthDp
                                     )
                                 }
                             },

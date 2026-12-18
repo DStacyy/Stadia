@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.belajar.spoint.tracking.StadiaV13FeaturesTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-18T14:33:51.782Z" hostname="DESKTOP-4NPIT7N" time="0.007">
+<testsuite name="com.belajar.spoint.tracking.StadiaV13FeaturesTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-18T14:59:46.437Z" hostname="DESKTOP-4NPIT7N" time="0.01">
   <properties/>
-  <testcase name="stepDeltaCalculator_countsOnlyWhileRunning" classname="com.belajar.spoint.tracking.StadiaV13FeaturesTest" time="0.0"/>
-  <testcase name="updateClassifier_distinguishesNoneMinorPatchAndMajorRecommended" classname="com.belajar.spoint.tracking.StadiaV13FeaturesTest" time="0.007"/>
+  <testcase name="stepDeltaCalculator_countsOnlyWhileRunning" classname="com.belajar.spoint.tracking.StadiaV13FeaturesTest" time="0.001"/>
+  <testcase name="updateClassifier_distinguishesNoneMinorPatchAndMajorRecommended" classname="com.belajar.spoint.tracking.StadiaV13FeaturesTest" time="0.009"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

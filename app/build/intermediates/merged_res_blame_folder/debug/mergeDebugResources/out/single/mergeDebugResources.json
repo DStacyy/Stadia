@@ -1,54 +1,50 @@
 [
     {
-        "merged": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-debug-64:\\drawable_ic_sport_walk.xml.flat",
-        "source": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-main-66:\\drawable\\ic_sport_walk.xml"
-    },
-    {
-        "merged": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-debug-64:\\drawable_ic_sport_bike.xml.flat",
-        "source": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-main-66:\\drawable\\ic_sport_bike.xml"
-    },
-    {
         "merged": "com.belajar.spoint.app-debug-64:/xml_file_paths.xml.flat",
         "source": "com.belajar.spoint.app-main-66:/xml/file_paths.xml"
     },
     {
-        "merged": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-debug-64:\\drawable_ic_launcher_background.xml.flat",
-        "source": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-main-66:\\drawable\\ic_launcher_background.xml"
+        "merged": "com.belajar.spoint.app-debug-64:/drawable_ic_stat_timer.xml.flat",
+        "source": "com.belajar.spoint.app-main-66:/drawable/ic_stat_timer.xml"
     },
     {
-        "merged": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-debug-64:\\xml_file_paths.xml.flat",
-        "source": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-main-66:\\xml\\file_paths.xml"
+        "merged": "com.belajar.spoint.app-debug-64:/drawable_ic_stat_bolt.xml.flat",
+        "source": "com.belajar.spoint.app-main-66:/drawable/ic_stat_bolt.xml"
     },
     {
-        "merged": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-debug-64:\\drawable_ic_sport_run.xml.flat",
-        "source": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-main-66:\\drawable\\ic_sport_run.xml"
+        "merged": "com.belajar.spoint.app-debug-64:/drawable_ic_stat_location.xml.flat",
+        "source": "com.belajar.spoint.app-main-66:/drawable/ic_stat_location.xml"
     },
     {
-        "merged": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-debug-64:\\drawable_ic_launcher_foreground.xml.flat",
-        "source": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-main-66:\\drawable\\ic_launcher_foreground.xml"
+        "merged": "com.belajar.spoint.app-debug-64:/drawable_ic_sport_bike.xml.flat",
+        "source": "com.belajar.spoint.app-main-66:/drawable/ic_sport_bike.xml"
     },
     {
-        "merged": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-debug-64:\\drawable_ic_stat_sparkle.xml.flat",
-        "source": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-main-66:\\drawable\\ic_stat_sparkle.xml"
+        "merged": "com.belajar.spoint.app-debug-64:/drawable_ic_sport_walk.xml.flat",
+        "source": "com.belajar.spoint.app-main-66:/drawable/ic_sport_walk.xml"
     },
     {
-        "merged": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-debug-64:\\drawable_ic_stat_timer.xml.flat",
-        "source": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-main-66:\\drawable\\ic_stat_timer.xml"
+        "merged": "com.belajar.spoint.app-debug-64:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.belajar.spoint.app-main-66:/mipmap-anydpi-v26/ic_launcher.xml"
     },
     {
-        "merged": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-debug-64:\\drawable_ic_stat_location.xml.flat",
-        "source": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-main-66:\\drawable\\ic_stat_location.xml"
+        "merged": "com.belajar.spoint.app-debug-64:/drawable_ic_stat_sparkle.xml.flat",
+        "source": "com.belajar.spoint.app-main-66:/drawable/ic_stat_sparkle.xml"
     },
     {
-        "merged": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-debug-64:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-main-66:\\mipmap-anydpi-v26\\ic_launcher.xml"
+        "merged": "com.belajar.spoint.app-debug-64:/drawable_ic_sport_run.xml.flat",
+        "source": "com.belajar.spoint.app-main-66:/drawable/ic_sport_run.xml"
     },
     {
-        "merged": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-debug-64:\\drawable_ic_stat_speed.xml.flat",
-        "source": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-main-66:\\drawable\\ic_stat_speed.xml"
+        "merged": "com.belajar.spoint.app-debug-64:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.belajar.spoint.app-main-66:/drawable/ic_launcher_background.xml"
     },
     {
-        "merged": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-debug-64:\\drawable_ic_stat_bolt.xml.flat",
-        "source": "C:\\Users\\Celeste\\.gradle\\daemon\\8.14.6\\com.belajar.spoint.app-main-66:\\drawable\\ic_stat_bolt.xml"
+        "merged": "com.belajar.spoint.app-debug-64:/drawable_ic_stat_speed.xml.flat",
+        "source": "com.belajar.spoint.app-main-66:/drawable/ic_stat_speed.xml"
+    },
+    {
+        "merged": "com.belajar.spoint.app-debug-64:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.belajar.spoint.app-main-66:/drawable/ic_launcher_foreground.xml"
     }
 ]

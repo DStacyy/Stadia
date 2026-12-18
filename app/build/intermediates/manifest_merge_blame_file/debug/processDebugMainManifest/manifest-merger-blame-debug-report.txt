@@ -1,68 +1,68 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.belajar.stadia"
-4    android:versionCode="11"
-5    android:versionName="1.3.1" >
+4    android:versionCode="12"
+5    android:versionName="1.3.2" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="26"
 9        android:targetSdkVersion="34" />
 10
 11    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-11-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:4:5-79
-11-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:4:22-76
+11-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:4:5-79
+11-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:4:22-76
 12    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-12-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:5:5-81
-12-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:5:22-78
+12-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:5:5-81
+12-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:5:22-78
 13    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-13-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:6:5-77
-13-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:6:22-74
+13-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:6:5-77
+13-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:6:22-74
 14    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
-14-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:7:5-86
-14-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:7:22-83
+14-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:7:5-86
+14-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:7:22-83
 15    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-15-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:8:5-77
-15-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:8:22-74
+15-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:8:5-77
+15-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:8:22-74
 16    <uses-permission android:name="android.permission.WAKE_LOCK" />
-16-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:9:5-68
-16-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:9:22-65
+16-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:9:5-68
+16-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:9:22-65
 17    <uses-permission android:name="android.permission.CAMERA" />
-17-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:10:5-65
-17-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:10:22-62
+17-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:10:5-65
+17-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:10:22-62
 18    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
-18-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:11:5-79
-18-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:11:22-76
+18-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:11:5-79
+18-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:11:22-76
 19    <uses-permission android:name="android.permission.INTERNET" />
-19-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:12:5-67
-19-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:12:22-64
+19-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:12:5-67
+19-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:12:22-64
 20    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-20-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:13:5-83
-20-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:13:22-80
+20-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:13:5-83
+20-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:13:22-80
 21
 22    <uses-feature
-22-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:15:5-90
+22-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:15:5-90
 23        android:name="android.hardware.location.gps"
-23-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:15:19-63
+23-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:15:19-63
 24        android:required="true" />
-24-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:15:64-87
+24-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:15:64-87
 25    <uses-feature
-25-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:16:5-99
+25-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:16:5-99
 26        android:name="android.hardware.sensor.accelerometer"
-26-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:16:19-71
+26-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:16:19-71
 27        android:required="false" />
-27-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:16:72-96
+27-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:16:72-96
 28    <uses-feature
-28-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:17:5-97
+28-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:17:5-97
 29        android:name="android.hardware.sensor.stepcounter"
-29-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:17:19-69
+29-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:17:19-69
 30        android:required="false" />
-30-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:17:70-94
+30-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:17:70-94
 31    <uses-feature
-31-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:18:5-85
+31-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:18:5-85
 32        android:name="android.hardware.camera"
-32-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:18:19-57
+32-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:18:19-57
 33        android:required="false" />
-33-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:18:58-82
+33-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:18:58-82
 34
 35    <permission
 35-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
@@ -76,71 +76,71 @@
 39-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
 40
 41    <application
-41-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:20:5-55:19
+41-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:20:5-55:19
 42        android:allowBackup="true"
-42-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:21:9-35
+42-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:21:9-35
 43        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 43-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
 44        android:debuggable="true"
 45        android:extractNativeLibs="false"
 46        android:icon="@mipmap/ic_launcher"
-46-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:22:9-43
+46-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:22:9-43
 47        android:label="@string/app_name"
-47-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:24:9-41
+47-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:24:9-41
 48        android:roundIcon="@mipmap/ic_launcher"
-48-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:23:9-48
+48-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:23:9-48
 49        android:supportsRtl="true"
-49-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:25:9-35
+49-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:25:9-35
 50        android:theme="@style/Theme.Spoint" >
-50-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:26:9-44
+50-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:26:9-44
 51        <activity
-51-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:28:9-37:20
+51-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:28:9-37:20
 52            android:name="com.belajar.spoint.MainActivity"
-52-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:29:13-41
+52-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:29:13-41
 53            android:exported="true"
-53-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:30:13-36
+53-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:30:13-36
 54            android:launchMode="singleTop"
-54-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:31:13-43
+54-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:31:13-43
 55            android:screenOrientation="portrait" >
-55-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:32:13-49
+55-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:32:13-49
 56            <intent-filter>
-56-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:33:13-36:29
+56-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:33:13-36:29
 57                <action android:name="android.intent.action.MAIN" />
-57-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:34:17-69
-57-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:34:25-66
+57-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:34:17-69
+57-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:34:25-66
 58
 59                <category android:name="android.intent.category.LAUNCHER" />
-59-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:35:17-77
-59-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:35:27-74
+59-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:35:17-77
+59-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:35:27-74
 60            </intent-filter>
 61        </activity>
 62
 63        <service
-63-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:39:9-43:56
+63-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:39:9-43:56
 64            android:name="com.belajar.spoint.tracking.WorkoutForegroundService"
-64-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:40:13-62
+64-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:40:13-62
 65            android:enabled="true"
-65-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:41:13-35
+65-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:41:13-35
 66            android:exported="false"
-66-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:42:13-37
+66-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:42:13-37
 67            android:foregroundServiceType="location" />
-67-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:43:13-53
+67-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:43:13-53
 68
 69        <provider
 70            android:name="androidx.core.content.FileProvider"
-70-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:46:13-62
+70-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:46:13-62
 71            android:authorities="com.belajar.stadia.fileprovider"
-71-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:47:13-64
+71-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:47:13-64
 72            android:exported="false"
-72-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:48:13-37
+72-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:48:13-37
 73            android:grantUriPermissions="true" >
-73-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:49:13-47
+73-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:49:13-47
 74            <meta-data
-74-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:50:13-52:54
+74-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:50:13-52:54
 75                android:name="android.support.FILE_PROVIDER_PATHS"
-75-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:51:17-67
+75-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:51:17-67
 76                android:resource="@xml/file_paths" />
-76-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:52:17-51
+76-->C:\belajar-antigravity\stadia\app\src\main\AndroidManifest.xml:52:17-51
 77        </provider>
 78        <provider
 78-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20

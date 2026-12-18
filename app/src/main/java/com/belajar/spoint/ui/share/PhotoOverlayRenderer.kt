@@ -80,7 +80,8 @@ object PhotoOverlayRenderer {
         textAlignment: OverlayTextAlignment,
         overlayScale: Float,
         normalizedCenterX: Float,
-        normalizedCenterY: Float
+        normalizedCenterY: Float,
+        previewWidthDp: Float = 360f
     ): Bitmap {
         val strings = AppStringsProvider.get(language)
         val outBitmap = sourceBitmap.copy(Bitmap.Config.ARGB_8888, true)
@@ -90,8 +91,9 @@ object PhotoOverlayRenderer {
         val h = outBitmap.height.toFloat()
         val safeScale = OverlayGeometry.clampScale(overlayScale)
 
-        // Match Compose preview proportions relative to photo width (~328dp reference width)
-        val dp = (w / 328f) * safeScale
+        // Match Compose preview proportions 1:1 using actual preview container width in dp
+        val safePreviewDp = previewWidthDp.coerceAtLeast(200f)
+        val dp = (w / safePreviewDp) * safeScale
 
         val useShadow = backdropStyle == OverlayBackdropStyle.TRANSPARENT ||
             backdropStyle == OverlayBackdropStyle.OUTLINE ||
@@ -320,11 +322,13 @@ object PhotoOverlayRenderer {
         textAlignment: OverlayTextAlignment,
         overlayScale: Float,
         normalizedCenterX: Float,
-        normalizedCenterY: Float
+        normalizedCenterY: Float,
+        previewWidthDp: Float = 360f
     ) {
         val outBitmap = renderToBitmap(
             context, sourceBitmap, session, language, textColorArgb,
-            backdropStyle, textAlignment, overlayScale, normalizedCenterX, normalizedCenterY
+            backdropStyle, textAlignment, overlayScale, normalizedCenterX, normalizedCenterY,
+            previewWidthDp
         )
 
         val dir = File(context.cacheDir, "shared").apply { mkdirs() }
@@ -358,11 +362,13 @@ object PhotoOverlayRenderer {
         textAlignment: OverlayTextAlignment,
         overlayScale: Float,
         normalizedCenterX: Float,
-        normalizedCenterY: Float
+        normalizedCenterY: Float,
+        previewWidthDp: Float = 360f
     ): Boolean {
         val outBitmap = renderToBitmap(
             context, sourceBitmap, session, language, textColorArgb,
-            backdropStyle, textAlignment, overlayScale, normalizedCenterX, normalizedCenterY
+            backdropStyle, textAlignment, overlayScale, normalizedCenterX, normalizedCenterY,
+            previewWidthDp
         )
         val ok = GallerySaver.savePngToGallery(
             context,

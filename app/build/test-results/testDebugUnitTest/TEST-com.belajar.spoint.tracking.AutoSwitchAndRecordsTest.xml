@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.belajar.spoint.tracking.AutoSwitchAndRecordsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-18T14:33:51.729Z" hostname="DESKTOP-4NPIT7N" time="0.01">
+<testsuite name="com.belajar.spoint.tracking.AutoSwitchAndRecordsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-18T14:59:46.360Z" hostname="DESKTOP-4NPIT7N" time="0.014">
   <properties/>
-  <testcase name="walkingThreshold_isLowerThanRunning" classname="com.belajar.spoint.tracking.AutoSwitchAndRecordsTest" time="0.003"/>
-  <testcase name="personalBests_computesMaxDistanceSpeedAndFastestFullKm" classname="com.belajar.spoint.tracking.AutoSwitchAndRecordsTest" time="0.005"/>
+  <testcase name="walkingThreshold_isLowerThanRunning" classname="com.belajar.spoint.tracking.AutoSwitchAndRecordsTest" time="0.004"/>
+  <testcase name="personalBests_computesMaxDistanceSpeedAndFastestFullKm" classname="com.belajar.spoint.tracking.AutoSwitchAndRecordsTest" time="0.006"/>
   <testcase name="cyclingStartGracePeriod_preventsPrematurePauseInFirst12Seconds" classname="com.belajar.spoint.tracking.AutoSwitchAndRecordsTest" time="0.002"/>
   <testcase name="autoPause_triggersInFourSecondsWhenStopped" classname="com.belajar.spoint.tracking.AutoSwitchAndRecordsTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
