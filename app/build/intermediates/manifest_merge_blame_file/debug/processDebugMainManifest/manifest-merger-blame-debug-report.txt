@@ -1,8 +1,8 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.belajar.stadia"
-4    android:versionCode="9"
-5    android:versionName="1.2.4" >
+4    android:versionCode="10"
+5    android:versionName="1.3.0" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="26"
@@ -29,176 +29,191 @@
 17    <uses-permission android:name="android.permission.CAMERA" />
 17-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:10:5-65
 17-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:10:22-62
-18
-19    <uses-feature
-19-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:12:5-90
-20        android:name="android.hardware.location.gps"
-20-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:12:19-63
-21        android:required="true" />
-21-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:12:64-87
+18    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+18-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:11:5-79
+18-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:11:22-76
+19    <uses-permission android:name="android.permission.INTERNET" />
+19-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:12:5-67
+19-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:12:22-64
+20    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+20-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:13:5-83
+20-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:13:22-80
+21
 22    <uses-feature
-22-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:13:5-99
-23        android:name="android.hardware.sensor.accelerometer"
-23-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:13:19-71
-24        android:required="false" />
-24-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:13:72-96
+22-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:15:5-90
+23        android:name="android.hardware.location.gps"
+23-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:15:19-63
+24        android:required="true" />
+24-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:15:64-87
 25    <uses-feature
-25-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:14:5-85
-26        android:name="android.hardware.camera"
-26-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:14:19-57
+25-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:16:5-99
+26        android:name="android.hardware.sensor.accelerometer"
+26-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:16:19-71
 27        android:required="false" />
-27-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:14:58-82
-28
-29    <permission
-29-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
-30        android:name="com.belajar.stadia.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-30-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
-31        android:protectionLevel="signature" />
-31-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
-32
-33    <uses-permission android:name="com.belajar.stadia.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-33-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
-33-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+27-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:16:72-96
+28    <uses-feature
+28-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:17:5-97
+29        android:name="android.hardware.sensor.stepcounter"
+29-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:17:19-69
+30        android:required="false" />
+30-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:17:70-94
+31    <uses-feature
+31-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:18:5-85
+32        android:name="android.hardware.camera"
+32-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:18:19-57
+33        android:required="false" />
+33-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:18:58-82
 34
-35    <application
-35-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:16:5-51:19
-36        android:allowBackup="true"
-36-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:17:9-35
-37        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-37-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
-38        android:debuggable="true"
-39        android:extractNativeLibs="false"
-40        android:icon="@mipmap/ic_launcher"
-40-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:18:9-43
-41        android:label="@string/app_name"
-41-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:20:9-41
-42        android:roundIcon="@mipmap/ic_launcher"
-42-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:19:9-48
-43        android:supportsRtl="true"
-43-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:21:9-35
-44        android:theme="@style/Theme.Spoint" >
-44-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:22:9-44
-45        <activity
-45-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:24:9-33:20
-46            android:name="com.belajar.spoint.MainActivity"
-46-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:25:13-41
-47            android:exported="true"
-47-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:26:13-36
-48            android:launchMode="singleTop"
-48-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:27:13-43
-49            android:screenOrientation="portrait" >
-49-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:28:13-49
-50            <intent-filter>
-50-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:29:13-32:29
-51                <action android:name="android.intent.action.MAIN" />
-51-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:30:17-69
-51-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:30:25-66
-52
-53                <category android:name="android.intent.category.LAUNCHER" />
-53-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:31:17-77
-53-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:31:27-74
-54            </intent-filter>
-55        </activity>
-56
-57        <service
-57-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:35:9-39:56
-58            android:name="com.belajar.spoint.tracking.WorkoutForegroundService"
-58-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:36:13-62
-59            android:enabled="true"
-59-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:37:13-35
-60            android:exported="false"
-60-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:38:13-37
-61            android:foregroundServiceType="location" />
-61-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:39:13-53
+35    <permission
+35-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+36        android:name="com.belajar.stadia.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+36-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+37        android:protectionLevel="signature" />
+37-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+38
+39    <uses-permission android:name="com.belajar.stadia.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+39-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+39-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+40
+41    <application
+41-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:20:5-55:19
+42        android:allowBackup="true"
+42-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:21:9-35
+43        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+43-->[androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+44        android:debuggable="true"
+45        android:extractNativeLibs="false"
+46        android:icon="@mipmap/ic_launcher"
+46-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:22:9-43
+47        android:label="@string/app_name"
+47-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:24:9-41
+48        android:roundIcon="@mipmap/ic_launcher"
+48-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:23:9-48
+49        android:supportsRtl="true"
+49-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:25:9-35
+50        android:theme="@style/Theme.Spoint" >
+50-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:26:9-44
+51        <activity
+51-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:28:9-37:20
+52            android:name="com.belajar.spoint.MainActivity"
+52-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:29:13-41
+53            android:exported="true"
+53-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:30:13-36
+54            android:launchMode="singleTop"
+54-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:31:13-43
+55            android:screenOrientation="portrait" >
+55-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:32:13-49
+56            <intent-filter>
+56-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:33:13-36:29
+57                <action android:name="android.intent.action.MAIN" />
+57-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:34:17-69
+57-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:34:25-66
+58
+59                <category android:name="android.intent.category.LAUNCHER" />
+59-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:35:17-77
+59-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:35:27-74
+60            </intent-filter>
+61        </activity>
 62
-63        <provider
-64            android:name="androidx.core.content.FileProvider"
-64-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:42:13-62
-65            android:authorities="com.belajar.stadia.fileprovider"
-65-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:43:13-64
+63        <service
+63-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:39:9-43:56
+64            android:name="com.belajar.spoint.tracking.WorkoutForegroundService"
+64-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:40:13-62
+65            android:enabled="true"
+65-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:41:13-35
 66            android:exported="false"
-66-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:44:13-37
-67            android:grantUriPermissions="true" >
-67-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:45:13-47
-68            <meta-data
-68-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:46:13-48:54
-69                android:name="android.support.FILE_PROVIDER_PATHS"
-69-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:47:17-67
-70                android:resource="@xml/file_paths" />
-70-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:48:17-51
-71        </provider>
-72        <provider
-72-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
-73            android:name="androidx.startup.InitializationProvider"
-73-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
-74            android:authorities="com.belajar.stadia.androidx-startup"
-74-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
-75            android:exported="false" >
-75-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
-76            <meta-data
-76-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
-77                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-77-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
-78                android:value="androidx.startup" />
-78-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
-79            <meta-data
-79-->[androidx.lifecycle:lifecycle-process:2.8.2] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ba1c01682b2c9c8cddae06fd01d89528\transformed\lifecycle-process-2.8.2\AndroidManifest.xml:29:13-31:52
-80                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-80-->[androidx.lifecycle:lifecycle-process:2.8.2] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ba1c01682b2c9c8cddae06fd01d89528\transformed\lifecycle-process-2.8.2\AndroidManifest.xml:30:17-78
-81                android:value="androidx.startup" />
-81-->[androidx.lifecycle:lifecycle-process:2.8.2] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ba1c01682b2c9c8cddae06fd01d89528\transformed\lifecycle-process-2.8.2\AndroidManifest.xml:31:17-49
+66-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:42:13-37
+67            android:foregroundServiceType="location" />
+67-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:43:13-53
+68
+69        <provider
+70            android:name="androidx.core.content.FileProvider"
+70-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:46:13-62
+71            android:authorities="com.belajar.stadia.fileprovider"
+71-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:47:13-64
+72            android:exported="false"
+72-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:48:13-37
+73            android:grantUriPermissions="true" >
+73-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:49:13-47
+74            <meta-data
+74-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:50:13-52:54
+75                android:name="android.support.FILE_PROVIDER_PATHS"
+75-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:51:17-67
+76                android:resource="@xml/file_paths" />
+76-->C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:52:17-51
+77        </provider>
+78        <provider
+78-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+79            android:name="androidx.startup.InitializationProvider"
+79-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+80            android:authorities="com.belajar.stadia.androidx-startup"
+80-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+81            android:exported="false" >
+81-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
 82            <meta-data
-82-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
-83                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-83-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+82-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+83                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+83-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
 84                android:value="androidx.startup" />
-84-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
-85        </provider>
-86
-87        <activity
-87-->[androidx.compose.ui:ui-tooling-android:1.6.8] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\3a72456da3a37b6533c9329a20819f2d\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
-88            android:name="androidx.compose.ui.tooling.PreviewActivity"
-88-->[androidx.compose.ui:ui-tooling-android:1.6.8] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\3a72456da3a37b6533c9329a20819f2d\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
-89            android:exported="true" />
-89-->[androidx.compose.ui:ui-tooling-android:1.6.8] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\3a72456da3a37b6533c9329a20819f2d\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
-90
-91        <receiver
-91-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
-92            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-92-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
-93            android:directBootAware="false"
-93-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
-94            android:enabled="true"
-94-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
-95            android:exported="true"
-95-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
-96            android:permission="android.permission.DUMP" >
-96-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
-97            <intent-filter>
-97-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
-98                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-98-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
-98-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
-99            </intent-filter>
-100            <intent-filter>
-100-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
-101                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-101-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
-101-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
-102            </intent-filter>
+84-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\8f832021a2e3c8504b0fb50c0971f9f6\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+85            <meta-data
+85-->[androidx.lifecycle:lifecycle-process:2.8.2] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ba1c01682b2c9c8cddae06fd01d89528\transformed\lifecycle-process-2.8.2\AndroidManifest.xml:29:13-31:52
+86                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+86-->[androidx.lifecycle:lifecycle-process:2.8.2] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ba1c01682b2c9c8cddae06fd01d89528\transformed\lifecycle-process-2.8.2\AndroidManifest.xml:30:17-78
+87                android:value="androidx.startup" />
+87-->[androidx.lifecycle:lifecycle-process:2.8.2] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ba1c01682b2c9c8cddae06fd01d89528\transformed\lifecycle-process-2.8.2\AndroidManifest.xml:31:17-49
+88            <meta-data
+88-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+89                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+89-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+90                android:value="androidx.startup" />
+90-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+91        </provider>
+92
+93        <activity
+93-->[androidx.compose.ui:ui-tooling-android:1.6.8] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\3a72456da3a37b6533c9329a20819f2d\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
+94            android:name="androidx.compose.ui.tooling.PreviewActivity"
+94-->[androidx.compose.ui:ui-tooling-android:1.6.8] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\3a72456da3a37b6533c9329a20819f2d\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
+95            android:exported="true" />
+95-->[androidx.compose.ui:ui-tooling-android:1.6.8] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\3a72456da3a37b6533c9329a20819f2d\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
+96
+97        <receiver
+97-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+98            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+98-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+99            android:directBootAware="false"
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+100            android:enabled="true"
+100-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+101            android:exported="true"
+101-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+102            android:permission="android.permission.DUMP" >
+102-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
 103            <intent-filter>
-103-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
-104                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-104-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
-104-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+103-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+104                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+104-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+104-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
 105            </intent-filter>
 106            <intent-filter>
-106-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
-107                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-107-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
-107-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+106-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+107                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+107-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+107-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
 108            </intent-filter>
-109        </receiver>
-110    </application>
-111
-112</manifest>
+109            <intent-filter>
+109-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+110                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+110-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+110-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+111            </intent-filter>
+112            <intent-filter>
+112-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+113                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+113-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+113-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\ae58c14c6e99eaeed395eeccb8e822ac\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+114            </intent-filter>
+115        </receiver>
+116    </application>
+117
+118</manifest>

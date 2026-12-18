@@ -1,20 +1,20 @@
 -- Merging decision tree log ---
 provider#androidx.core.content.FileProvider
-INJECTED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:41:9-49:20
+INJECTED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:45:9-53:20
 	android:grantUriPermissions
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:45:13-47
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:49:13-47
 	android:authorities
 		INJECTED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:43:13-64
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:47:13-64
 	android:exported
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:44:13-37
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:48:13-37
 	android:name
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:42:13-62
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:46:13-62
 manifest
-ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:2:1-52:12
-INJECTED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:2:1-52:12
-INJECTED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:2:1-52:12
-INJECTED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:2:1-52:12
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:2:1-56:12
+INJECTED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:2:1-56:12
+INJECTED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:2:1-56:12
+INJECTED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:2:1-56:12
 MERGED from [com.google.android.material:material:1.12.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\211be0ab1973a8b1687bb0599f2383e3\transformed\material-1.12.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\d47ba36d6db96e9e6ae847a162add71d\transformed\constraintlayout-2.0.1\AndroidManifest.xml:2:1-11:12
 MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\a4925cecc6b0dc19f3d1f5b7f9b5085f\transformed\appcompat-resources-1.6.1\AndroidManifest.xml:17:1-22:12
@@ -127,27 +127,45 @@ uses-permission#android.permission.CAMERA
 ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:10:5-65
 	android:name
 		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:10:22-62
+uses-permission#android.permission.ACTIVITY_RECOGNITION
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:11:5-79
+	android:name
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:11:22-76
+uses-permission#android.permission.INTERNET
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:12:5-67
+	android:name
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:12:22-64
+uses-permission#android.permission.REQUEST_INSTALL_PACKAGES
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:13:5-83
+	android:name
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:13:22-80
 uses-feature#android.hardware.location.gps
-ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:12:5-90
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:15:5-90
 	android:required
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:12:64-87
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:15:64-87
 	android:name
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:12:19-63
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:15:19-63
 uses-feature#android.hardware.sensor.accelerometer
-ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:13:5-99
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:16:5-99
 	android:required
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:13:72-96
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:16:72-96
 	android:name
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:13:19-71
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:16:19-71
+uses-feature#android.hardware.sensor.stepcounter
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:17:5-97
+	android:required
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:17:70-94
+	android:name
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:17:19-69
 uses-feature#android.hardware.camera
-ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:14:5-85
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:18:5-85
 	android:required
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:14:58-82
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:18:58-82
 	android:name
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:14:19-57
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:18:19-57
 application
-ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:16:5-51:19
-INJECTED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:16:5-51:19
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:20:5-55:19
+INJECTED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:20:5-55:19
 MERGED from [com.google.android.material:material:1.12.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\211be0ab1973a8b1687bb0599f2383e3\transformed\material-1.12.0\AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.12.0] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\211be0ab1973a8b1687bb0599f2383e3\transformed\material-1.12.0\AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\d47ba36d6db96e9e6ae847a162add71d\transformed\constraintlayout-2.0.1\AndroidManifest.xml:9:5-20
@@ -171,53 +189,53 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Celeste\.gradle\ca
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.13.1] C:\Users\Celeste\.gradle\caches\8.14.6\transforms\36fcb70d78c0b22cb0f75fd68aa1002c\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:21:9-35
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:25:9-35
 	android:label
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:20:9-41
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:24:9-41
 	android:roundIcon
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:19:9-48
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:23:9-48
 	android:icon
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:18:9-43
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:22:9-43
 	android:allowBackup
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:17:9-35
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:21:9-35
 	android:theme
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:22:9-44
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:26:9-44
 activity#com.belajar.spoint.MainActivity
-ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:24:9-33:20
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:28:9-37:20
 	android:screenOrientation
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:28:13-49
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:32:13-49
 	android:launchMode
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:27:13-43
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:31:13-43
 	android:exported
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:26:13-36
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:30:13-36
 	android:name
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:25:13-41
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:29:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:29:13-32:29
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:33:13-36:29
 action#android.intent.action.MAIN
-ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:30:17-69
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:34:17-69
 	android:name
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:30:25-66
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:34:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:31:17-77
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:35:17-77
 	android:name
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:31:27-74
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:35:27-74
 service#com.belajar.spoint.tracking.WorkoutForegroundService
-ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:35:9-39:56
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:39:9-43:56
 	android:enabled
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:37:13-35
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:41:13-35
 	android:exported
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:38:13-37
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:42:13-37
 	android:foregroundServiceType
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:39:13-53
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:43:13-53
 	android:name
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:36:13-62
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:40:13-62
 meta-data#android.support.FILE_PROVIDER_PATHS
-ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:46:13-48:54
+ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:50:13-52:54
 	android:resource
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:48:17-51
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:52:17-51
 	android:name
-		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:47:17-67
+		ADDED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml:51:17-67
 uses-sdk
 INJECTED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\belajar-antigravity\spoint\app\src\main\AndroidManifest.xml

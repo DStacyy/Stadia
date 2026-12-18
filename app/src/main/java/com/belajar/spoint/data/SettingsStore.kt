@@ -8,8 +8,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-class SettingsStore(context: Context) {
-    private val prefs = context.getSharedPreferences("spoint_settings", Context.MODE_PRIVATE)
+class SettingsStore private constructor(context: Context) {
+    private val prefs = context.applicationContext.getSharedPreferences("spoint_settings", Context.MODE_PRIVATE)
 
     private val _themeMode = MutableStateFlow(loadThemeMode())
     val themeMode: StateFlow<ThemeMode> = _themeMode.asStateFlow()
@@ -25,6 +25,9 @@ class SettingsStore(context: Context) {
 
     private val _countdownSeconds = MutableStateFlow(prefs.getInt(KEY_COUNTDOWN, 5))
     val countdownSeconds: StateFlow<Int> = _countdownSeconds.asStateFlow()
+
+    private val _recordRoutePolyline = MutableStateFlow(prefs.getBoolean(KEY_RECORD_ROUTE, true))
+    val recordRoutePolyline: StateFlow<Boolean> = _recordRoutePolyline.asStateFlow()
 
     fun setThemeMode(mode: ThemeMode) {
         prefs.edit().putString(KEY_THEME, mode.name).apply()
@@ -52,6 +55,17 @@ class SettingsStore(context: Context) {
         _countdownSeconds.value = safe
     }
 
+    fun setRecordRoutePolyline(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_RECORD_ROUTE, enabled).apply()
+        _recordRoutePolyline.value = enabled
+    }
+
+    fun getDismissedMajorTag(): String = prefs.getString(KEY_DISMISSED_UPDATE_TAG, "") ?: ""
+
+    fun setDismissedMajorTag(tag: String) {
+        prefs.edit().putString(KEY_DISMISSED_UPDATE_TAG, tag).apply()
+    }
+
     private fun loadThemeMode(): ThemeMode {
         val raw = prefs.getString(KEY_THEME, ThemeMode.SYSTEM.name)
         return runCatching { ThemeMode.valueOf(raw ?: ThemeMode.SYSTEM.name) }
@@ -76,5 +90,16 @@ class SettingsStore(context: Context) {
         private const val KEY_LANGUAGE = "app_language"
         private const val KEY_VOICE_COACH = "voice_coach_enabled"
         private const val KEY_COUNTDOWN = "countdown_seconds"
+        private const val KEY_RECORD_ROUTE = "record_route_polyline"
+        private const val KEY_DISMISSED_UPDATE_TAG = "dismissed_update_tag"
+
+        @Volatile
+        private var instance: SettingsStore? = null
+
+        fun getInstance(context: Context): SettingsStore {
+            return instance ?: synchronized(this) {
+                instance ?: SettingsStore(context.applicationContext).also { instance = it }
+            }
+        }
     }
 }

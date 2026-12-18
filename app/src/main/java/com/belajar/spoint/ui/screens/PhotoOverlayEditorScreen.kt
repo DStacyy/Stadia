@@ -5,6 +5,7 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -42,6 +43,7 @@ import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -65,8 +67,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
@@ -83,6 +89,7 @@ import com.belajar.spoint.data.SpointStrings
 import com.belajar.spoint.model.AppLanguage
 import com.belajar.spoint.model.SportType
 import com.belajar.spoint.model.WorkoutSession
+import com.belajar.spoint.tracking.RouteSmoother
 import com.belajar.spoint.ui.share.OverlayBackdropStyle
 import com.belajar.spoint.ui.share.OverlayGeometry
 import com.belajar.spoint.ui.share.OverlayPalette
@@ -115,6 +122,7 @@ fun PhotoOverlayEditorScreen(
     var selectedColor by remember { mutableStateOf(OverlayPalette.colors.first()) }
     var backdropStyle by remember { mutableStateOf(OverlayBackdropStyle.TRANSPARENT) }
     var textAlignment by remember { mutableStateOf(OverlayTextAlignment.LEFT) }
+    var showRouteSilhouette by remember { mutableStateOf(false) }
     var overlayScale by remember { mutableFloatStateOf(1.0f) }
     var centerX by remember { mutableFloatStateOf(0.36f) }
     var centerY by remember { mutableFloatStateOf(0.74f) }
@@ -281,6 +289,32 @@ fun PhotoOverlayEditorScreen(
                             verticalArrangement = Arrangement.spacedBy((6 * overlayScale).dp),
                             horizontalAlignment = columnAlignment
                         ) {
+                            if (showRouteSilhouette && session.routePoints.size >= 2) {
+                                val normalizedPts = remember(session.routePoints) {
+                                    RouteSmoother.normalizeToUnitBox(session.routePoints, padding = 0.08f)
+                                }
+                                Canvas(
+                                    modifier = Modifier
+                                        .size(width = (86 * overlayScale).dp, height = (44 * overlayScale).dp)
+                                ) {
+                                    val path = Path().apply {
+                                        normalizedPts.forEachIndexed { idx, (nx, ny) ->
+                                            val px = nx * size.width
+                                            val py = ny * size.height
+                                            if (idx == 0) moveTo(px, py) else lineTo(px, py)
+                                        }
+                                    }
+                                    drawPath(
+                                        path = path,
+                                        color = textColor,
+                                        style = Stroke(
+                                            width = (2.2f * overlayScale).dp.toPx(),
+                                            cap = StrokeCap.Round,
+                                            join = StrokeJoin.Round
+                                        )
+                                    )
+                                }
+                            }
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 val sportIcon = when (session.sportType) {
                                     SportType.CYCLING -> Icons.AutoMirrored.Rounded.DirectionsBike
@@ -387,23 +421,50 @@ fun PhotoOverlayEditorScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    OutlinedButton(
-                        onClick = { backdropStyle = backdropStyle.next() },
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
-                    ) {
-                        Icon(
-                            Icons.Rounded.Layers,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = if (language == AppLanguage.INDONESIAN) backdropStyle.labelId else backdropStyle.labelEn,
-                            color = Color.White,
-                            style = MaterialTheme.typography.labelMedium
-                        )
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        OutlinedButton(
+                            onClick = { backdropStyle = backdropStyle.next() },
+                            shape = RoundedCornerShape(12.dp),
+                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+                        ) {
+                            Icon(
+                                Icons.Rounded.Layers,
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = if (language == AppLanguage.INDONESIAN) backdropStyle.labelId else backdropStyle.labelEn,
+                                color = Color.White,
+                                style = MaterialTheme.typography.labelMedium
+                            )
+                        }
+
+                        if (session.routePoints.size >= 2) {
+                            OutlinedButton(
+                                onClick = { showRouteSilhouette = !showRouteSilhouette },
+                                shape = RoundedCornerShape(12.dp),
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (showRouteSilhouette) MaterialTheme.colorScheme.primary
+                                    else Color.White.copy(alpha = 0.35f)
+                                )
+                            ) {
+                                Icon(
+                                    Icons.Rounded.Route,
+                                    contentDescription = null,
+                                    tint = if (showRouteSilhouette) MaterialTheme.colorScheme.primary else Color.White,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    text = strings.routeToggleBtn,
+                                    color = if (showRouteSilhouette) MaterialTheme.colorScheme.primary else Color.White,
+                                    style = MaterialTheme.typography.labelMedium
+                                )
+                            }
+                        }
                     }
 
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -413,7 +474,7 @@ fun PhotoOverlayEditorScreen(
                                 bitmapState?.let { bmp ->
                                     val saved = PhotoOverlayRenderer.saveToGallery(
                                         context, bmp, session, language, selectedColor.colorArgb,
-                                        backdropStyle, textAlignment, overlayScale, centerX, centerY
+                                        backdropStyle, textAlignment, showRouteSilhouette, overlayScale, centerX, centerY
                                     )
                                     Toast.makeText(
                                         context,
@@ -432,7 +493,7 @@ fun PhotoOverlayEditorScreen(
                                 bitmapState?.let { bmp ->
                                     PhotoOverlayRenderer.renderAndShare(
                                         context, bmp, session, language, selectedColor.colorArgb,
-                                        backdropStyle, textAlignment, overlayScale, centerX, centerY
+                                        backdropStyle, textAlignment, showRouteSilhouette, overlayScale, centerX, centerY
                                     )
                                 }
                             },

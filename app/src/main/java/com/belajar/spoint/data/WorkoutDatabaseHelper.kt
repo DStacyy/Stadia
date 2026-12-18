@@ -5,6 +5,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import com.belajar.spoint.model.KmSplit
+import com.belajar.spoint.model.RoutePoint
 import com.belajar.spoint.model.SportType
 import com.belajar.spoint.model.WorkoutSession
 import org.json.JSONArray
@@ -29,15 +30,19 @@ class WorkoutDatabaseHelper(context: Context) :
                 $COL_MAX_SPEED REAL NOT NULL,
                 $COL_SPLITS_JSON TEXT NOT NULL,
                 $COL_FUN_FACT_TEXT TEXT NOT NULL,
-                $COL_FUN_FACT_CAT TEXT NOT NULL
+                $COL_FUN_FACT_CAT TEXT NOT NULL,
+                $COL_STEPS INTEGER NOT NULL DEFAULT 0,
+                $COL_ROUTE_JSON TEXT NOT NULL DEFAULT '[]'
             )
             """.trimIndent()
         )
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_SESSIONS")
-        onCreate(db)
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE $TABLE_SESSIONS ADD COLUMN $COL_STEPS INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("ALTER TABLE $TABLE_SESSIONS ADD COLUMN $COL_ROUTE_JSON TEXT NOT NULL DEFAULT '[]'")
+        }
     }
 
     fun insertSession(session: WorkoutSession): Long {
@@ -55,6 +60,8 @@ class WorkoutDatabaseHelper(context: Context) :
             put(COL_SPLITS_JSON, encodeSplits(session.splits))
             put(COL_FUN_FACT_TEXT, session.funFactText)
             put(COL_FUN_FACT_CAT, session.funFactCategory)
+            put(COL_STEPS, session.steps)
+            put(COL_ROUTE_JSON, encodeRoute(session.routePoints))
         }
         return db.insert(TABLE_SESSIONS, null, values)
     }
@@ -75,7 +82,7 @@ class WorkoutDatabaseHelper(context: Context) :
         val sessions = getAllSessions()
         val root = JSONObject()
         root.put("app", "Stadia")
-        root.put("version", 1)
+        root.put("version", 2)
         root.put("exportedAtMillis", System.currentTimeMillis())
 
         val arr = JSONArray()
@@ -94,6 +101,8 @@ class WorkoutDatabaseHelper(context: Context) :
                     put("splits", JSONArray(encodeSplits(s.splits)))
                     put("funFactText", s.funFactText)
                     put("funFactCategory", s.funFactCategory)
+                    put("steps", s.steps)
+                    put("routePoints", JSONArray(encodeRoute(s.routePoints)))
                 }
             )
         }
@@ -121,6 +130,7 @@ class WorkoutDatabaseHelper(context: Context) :
             if (key in existingKeys) continue
 
             val splitsArr = obj.optJSONArray("splits")?.toString() ?: "[]"
+            val routeArr = obj.optJSONArray("routePoints")?.toString() ?: "[]"
             val session = WorkoutSession(
                 title = obj.optString("title", Formatters.defaultSessionTitle(sport, startMillis)),
                 sportType = sport,
@@ -133,7 +143,9 @@ class WorkoutDatabaseHelper(context: Context) :
                 maxSpeedKmh = obj.optDouble("maxSpeedKmh", 0.0),
                 splits = decodeSplits(splitsArr),
                 funFactText = obj.optString("funFactText", ""),
-                funFactCategory = obj.optString("funFactCategory", "track")
+                funFactCategory = obj.optString("funFactCategory", "track"),
+                steps = obj.optInt("steps", 0),
+                routePoints = decodeRoute(routeArr)
             )
             insertSession(session)
             existingKeys.add(key)
@@ -177,6 +189,8 @@ class WorkoutDatabaseHelper(context: Context) :
     }
 
     private fun readCursor(cursor: android.database.Cursor): WorkoutSession {
+        val stepsIdx = cursor.getColumnIndex(COL_STEPS)
+        val routeIdx = cursor.getColumnIndex(COL_ROUTE_JSON)
         return WorkoutSession(
             id = cursor.getLong(cursor.getColumnIndexOrThrow(COL_ID)),
             title = cursor.getString(cursor.getColumnIndexOrThrow(COL_TITLE)),
@@ -190,7 +204,9 @@ class WorkoutDatabaseHelper(context: Context) :
             maxSpeedKmh = cursor.getDouble(cursor.getColumnIndexOrThrow(COL_MAX_SPEED)),
             splits = decodeSplits(cursor.getString(cursor.getColumnIndexOrThrow(COL_SPLITS_JSON))),
             funFactText = cursor.getString(cursor.getColumnIndexOrThrow(COL_FUN_FACT_TEXT)),
-            funFactCategory = cursor.getString(cursor.getColumnIndexOrThrow(COL_FUN_FACT_CAT))
+            funFactCategory = cursor.getString(cursor.getColumnIndexOrThrow(COL_FUN_FACT_CAT)),
+            steps = if (stepsIdx >= 0) cursor.getInt(stepsIdx) else 0,
+            routePoints = if (routeIdx >= 0) decodeRoute(cursor.getString(routeIdx)) else emptyList()
         )
     }
 
@@ -228,9 +244,32 @@ class WorkoutDatabaseHelper(context: Context) :
         return result
     }
 
+    private fun encodeRoute(points: List<RoutePoint>): String {
+        val arr = JSONArray()
+        points.forEach { p ->
+            arr.put(
+                JSONObject().apply {
+                    put("lat", p.latitude)
+                    put("lon", p.longitude)
+                }
+            )
+        }
+        return arr.toString()
+    }
+
+    private fun decodeRoute(json: String): List<RoutePoint> {
+        val result = mutableListOf<RoutePoint>()
+        val arr = runCatching { JSONArray(json) }.getOrNull() ?: return result
+        for (i in 0 until arr.length()) {
+            val obj = arr.optJSONObject(i) ?: continue
+            result.add(RoutePoint(obj.getDouble("lat"), obj.getDouble("lon")))
+        }
+        return result
+    }
+
     companion object {
         private const val DB_NAME = "spoint_workouts.db"
-        private const val DB_VERSION = 1
+        private const val DB_VERSION = 2
 
         private const val TABLE_SESSIONS = "workout_sessions"
         private const val COL_ID = "id"
@@ -246,5 +285,7 @@ class WorkoutDatabaseHelper(context: Context) :
         private const val COL_SPLITS_JSON = "splits_json"
         private const val COL_FUN_FACT_TEXT = "fun_fact_text"
         private const val COL_FUN_FACT_CAT = "fun_fact_cat"
+        private const val COL_STEPS = "steps"
+        private const val COL_ROUTE_JSON = "route_json"
     }
 }

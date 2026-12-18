@@ -2,4 +2,5 @@
 <paths>
     <cache-path name="shared_cards" path="shared/" />
     <cache-path name="camera_photos" path="camera/" />
+    <cache-path name="apk_updates" path="updates/" />
 </paths>

@@ -48,6 +48,7 @@ import com.belajar.spoint.data.SpointStrings
 import com.belajar.spoint.model.AppLanguage
 import com.belajar.spoint.model.SportType
 import com.belajar.spoint.model.WorkoutSession
+import com.belajar.spoint.ui.components.RouteGridCanvas
 import com.belajar.spoint.ui.theme.WarmAmber
 
 @Composable
@@ -321,6 +322,15 @@ fun HistoryScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+
+                        if (session.routePoints.size >= 2) {
+                            Spacer(modifier = Modifier.width(8.dp))
+                            RouteGridCanvas(
+                                points = session.routePoints,
+                                isMini = true,
+                                modifier = Modifier.size(48.dp)
                             )
                         }
 

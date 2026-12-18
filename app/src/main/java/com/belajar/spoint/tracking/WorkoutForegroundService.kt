@@ -108,7 +108,7 @@ class WorkoutForegroundService : Service() {
         reminderJob?.cancel()
         val engine = WorkoutTrackerEngine.getInstance(applicationContext)
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val settings = SettingsStore(applicationContext)
+        val settings = SettingsStore.getInstance(applicationContext)
 
         reminderJob = serviceScope.launch {
             engine.longAutoPauseTriggered.collectLatest { triggered ->
@@ -164,7 +164,7 @@ class WorkoutForegroundService : Service() {
     }
 
     private fun buildNotification(snap: LiveWorkoutSnapshot): Notification {
-        val lang = SettingsStore(applicationContext).language.value
+        val lang = SettingsStore.getInstance(applicationContext).language.value
         val isEn = lang == AppLanguage.ENGLISH
 
         val openIntent = Intent(this, MainActivity::class.java).apply {

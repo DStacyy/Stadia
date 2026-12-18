@@ -1,7 +1,9 @@
 package com.belajar.spoint.tracking
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.pm.PackageManager
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -9,14 +11,18 @@ import android.hardware.SensorManager
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.os.Build
 import android.os.Bundle
 import android.os.Looper
+import androidx.core.content.ContextCompat
 import com.belajar.spoint.data.Formatters
 import com.belajar.spoint.data.FunFactProvider
 import com.belajar.spoint.data.SettingsStore
 import com.belajar.spoint.data.WorkoutDatabaseHelper
+import com.belajar.spoint.model.AppLanguage
 import com.belajar.spoint.model.KmSplit
 import com.belajar.spoint.model.LiveWorkoutSnapshot
+import com.belajar.spoint.model.RoutePoint
 import com.belajar.spoint.model.SportType
 import com.belajar.spoint.model.WorkoutSession
 import com.belajar.spoint.model.WorkoutState
@@ -38,7 +44,7 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
     private val locationManager = appContext.getSystemService(Context.LOCATION_SERVICE) as LocationManager
     private val sensorManager = appContext.getSystemService(Context.SENSOR_SERVICE) as SensorManager
     private val dbHelper = WorkoutDatabaseHelper(appContext)
-    private val settingsStore = SettingsStore(appContext)
+    private val settingsStore = SettingsStore.getInstance(appContext)
     private val voiceCoach = VoiceCoach(appContext)
 
     private val _snapshot = MutableStateFlow(LiveWorkoutSnapshot())
@@ -51,8 +57,10 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
     private var countdownJob: Job? = null
     private var isLocationListening = false
     private var isSensorListening = false
+    private var isStepListening = false
 
     private val gpsProcessor = GpsDistanceProcessor()
+    private val stepCalculator = StepDeltaCalculator()
     private var lastGpsUpdateMillis: Long = 0L
     private var lastMotionMillis: Long = 0L
     private var lowActivitySeconds: Int = 0
@@ -60,6 +68,7 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
     private var continuousAutoPauseSeconds: Long = 0L
 
     private val completedSplits = mutableListOf<KmSplit>()
+    private val recordedRoutePoints = mutableListOf<RoutePoint>()
 
     private val gravity = FloatArray(3)
     private var usingRawAccel = false
@@ -105,6 +114,37 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
         }
 
         override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+    }
+
+    private val stepListener = object : SensorEventListener {
+        override fun onSensorChanged(event: SensorEvent) {
+            val isRunning = _snapshot.value.state == WorkoutState.RUNNING
+            val added = when (event.sensor.type) {
+                Sensor.TYPE_STEP_COUNTER -> stepCalculator.onHardwareCounterValue(
+                    event.values[0].toInt(),
+                    isRunning
+                )
+                Sensor.TYPE_STEP_DETECTOR -> stepCalculator.onStepDetected(isRunning)
+                else -> 0
+            }
+            if (added > 0) {
+                lastMotionMillis = System.currentTimeMillis()
+                consecutiveMotionSamples = (consecutiveMotionSamples + added).coerceAtMost(10)
+                _snapshot.update { it.copy(steps = stepCalculator.sessionSteps) }
+            } else if (_snapshot.value.state == WorkoutState.PAUSED_AUTO) {
+                // Step detector firing while auto-paused helps prompt resume
+                if (event.sensor.type == Sensor.TYPE_STEP_DETECTOR) {
+                    lastMotionMillis = System.currentTimeMillis()
+                    consecutiveMotionSamples = (consecutiveMotionSamples + 1).coerceAtMost(10)
+                }
+            }
+        }
+
+        override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+    }
+
+    fun prewarmVoiceLanguage(lang: AppLanguage) {
+        voiceCoach.prewarmLanguage(lang)
     }
 
     fun selectSportType(sportType: SportType) {
@@ -155,6 +195,8 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
 
     fun startWorkout(sportType: SportType, autoSwitch: Boolean, countdownSeconds: Int = settingsStore.countdownSeconds.value) {
         countdownJob?.cancel()
+        voiceCoach.prewarmLanguage(settingsStore.language.value)
+
         if (countdownSeconds <= 0) {
             beginActiveTracking(sportType, autoSwitch)
             return
@@ -174,7 +216,7 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
             var remaining = countdownSeconds
             while (remaining > 0) {
                 _snapshot.update { it.copy(countdownRemainingSeconds = remaining) }
-                if (remaining <= 3) {
+                if (remaining <= 5) {
                     voiceCoach.speakCountdownNumber(
                         remaining,
                         settingsStore.language.value,
@@ -213,6 +255,7 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
     private fun beginActiveTracking(sportType: SportType, autoSwitch: Boolean) {
         val now = System.currentTimeMillis()
         gpsProcessor.reset()
+        stepCalculator.reset()
         lastGpsUpdateMillis = 0L
         lastMotionMillis = now
         lowActivitySeconds = 0
@@ -220,6 +263,7 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
         continuousAutoPauseSeconds = 0L
         _longAutoPauseTriggered.value = false
         completedSplits.clear()
+        recordedRoutePoints.clear()
 
         _snapshot.value = LiveWorkoutSnapshot(
             sportType = sportType,
@@ -233,7 +277,7 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
         )
 
         ensureLocationUpdatesActive()
-        startSensors()
+        startSensors(sportType)
         startTimer()
         voiceCoach.speakStart(
             sportType,
@@ -303,7 +347,11 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
             (current.distanceMeters / 1000.0) / (current.movingSeconds / 3600.0)
         } else 0.0
 
-        val funFact = FunFactProvider.generate(current.distanceMeters)
+        val simplifiedRoute = if (recordedRoutePoints.size >= 2) {
+            RouteSmoother.simplifyDouglasPeucker(recordedRoutePoints, epsilonMeters = 5.0)
+        } else emptyList()
+
+        val funFact = FunFactProvider.generate(current.distanceMeters, settingsStore.language.value)
         val session = WorkoutSession(
             title = Formatters.defaultSessionTitle(
                 current.sportType,
@@ -320,7 +368,9 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
             maxSpeedKmh = current.maxSpeedKmh.coerceAtLeast(avgSpeed),
             splits = finalSplits,
             funFactText = funFact.text,
-            funFactCategory = funFact.category
+            funFactCategory = funFact.category,
+            steps = stepCalculator.sessionSteps,
+            routePoints = simplifiedRoute
         )
 
         val insertedId = dbHelper.insertSession(session)
@@ -353,19 +403,38 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
         }
     }
 
-    private fun startSensors() {
-        if (isSensorListening) return
-        val linear = sensorManager.getDefaultSensor(Sensor.TYPE_LINEAR_ACCELERATION)
-        val sensor = if (linear != null) {
-            usingRawAccel = false
-            linear
-        } else {
-            usingRawAccel = true
-            sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+    private fun startSensors(sportType: SportType) {
+        if (!isSensorListening) {
+            val linear = sensorManager.getDefaultSensor(Sensor.TYPE_LINEAR_ACCELERATION)
+            val sensor = if (linear != null) {
+                usingRawAccel = false
+                linear
+            } else {
+                usingRawAccel = true
+                sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+            }
+            if (sensor != null) {
+                sensorManager.registerListener(sensorListener, sensor, SensorManager.SENSOR_DELAY_NORMAL)
+                isSensorListening = true
+            }
         }
-        if (sensor != null) {
-            sensorManager.registerListener(sensorListener, sensor, SensorManager.SENSOR_DELAY_NORMAL)
-            isSensorListening = true
+
+        if (!isStepListening && (sportType == SportType.WALKING || sportType == SportType.RUNNING)) {
+            val hasActivityPerm = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                ContextCompat.checkSelfPermission(
+                    appContext,
+                    Manifest.permission.ACTIVITY_RECOGNITION
+                ) == PackageManager.PERMISSION_GRANTED
+            } else true
+
+            if (hasActivityPerm) {
+                val counter = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER)
+                    ?: sensorManager.getDefaultSensor(Sensor.TYPE_STEP_DETECTOR)
+                if (counter != null) {
+                    sensorManager.registerListener(stepListener, counter, SensorManager.SENSOR_DELAY_NORMAL)
+                    isStepListening = true
+                }
+            }
         }
     }
 
@@ -373,6 +442,10 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
         if (isSensorListening) {
             sensorManager.unregisterListener(sensorListener)
             isSensorListening = false
+        }
+        if (isStepListening) {
+            sensorManager.unregisterListener(stepListener)
+            isStepListening = false
         }
     }
 
@@ -478,6 +551,13 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
             return
         }
 
+        if (settingsStore.recordRoutePolyline.value) {
+            val candidatePoint = RoutePoint(location.latitude, location.longitude)
+            if (RouteSmoother.shouldAcceptRoutePoint(recordedRoutePoints.lastOrNull(), candidatePoint, accuracy)) {
+                recordedRoutePoints.add(candidatePoint)
+            }
+        }
+
         if (update.addedDistanceMeters > 0.0) {
             if (update.newSplits.isNotEmpty()) {
                 completedSplits.addAll(update.newSplits)
@@ -495,7 +575,8 @@ class WorkoutTrackerEngine private constructor(private val appContext: Context) 
                     distanceMeters = update.totalDistanceMeters,
                     currentSpeedKmh = update.currentSpeedKmh,
                     maxSpeedKmh = update.maxSpeedKmh,
-                    splits = completedSplits.toList()
+                    splits = completedSplits.toList(),
+                    routePoints = recordedRoutePoints.toList()
                 )
             }
         } else if (update.currentSpeedKmh > 0.0) {

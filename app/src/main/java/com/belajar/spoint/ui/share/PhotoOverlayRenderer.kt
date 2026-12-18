@@ -23,6 +23,7 @@ import com.belajar.spoint.data.Formatters
 import com.belajar.spoint.model.AppLanguage
 import com.belajar.spoint.model.SportType
 import com.belajar.spoint.model.WorkoutSession
+import com.belajar.spoint.tracking.RouteSmoother
 import java.io.File
 import java.io.FileOutputStream
 import kotlin.math.roundToInt
@@ -78,6 +79,7 @@ object PhotoOverlayRenderer {
         textColorArgb: Int,
         backdropStyle: OverlayBackdropStyle,
         textAlignment: OverlayTextAlignment,
+        showRouteSilhouette: Boolean,
         overlayScale: Float,
         normalizedCenterX: Float,
         normalizedCenterY: Float
@@ -149,13 +151,20 @@ object PhotoOverlayRenderer {
         val labelFm = labelPaint.fontMetrics
         val valueFm = valuePaint.fontMetrics
 
+        val hasRoute = showRouteSilhouette && session.routePoints.size >= 2
+        val routeW = 86f * dp
+        val routeH = 44f * dp
+        val routeGap = if (hasRoute) 6f * dp else 0f
+
         val headerLineH = maxOf(headerIconSize, headerFm.descent - headerFm.ascent)
         val labelLineH = maxOf(labelIconSize, labelFm.descent - labelFm.ascent)
         val valueLineH = valueFm.descent - valueFm.ascent
         val statBlockH = labelLineH + labelValueGap + valueLineH
 
-        val boxWidth = (maxContentW + padX * 2f).coerceIn(110f * dp, w * 0.88f)
-        val boxHeight = padY * 2f + headerLineH + headerToStatsGap + statBlockH * 3f + rowGap * 2f
+        val effectiveMaxW = if (hasRoute) maxOf(maxContentW, routeW) else maxContentW
+        val boxWidth = (effectiveMaxW + padX * 2f).coerceIn(110f * dp, w * 0.88f)
+        val boxHeight = padY * 2f + (if (hasRoute) routeH + routeGap else 0f) +
+            headerLineH + headerToStatsGap + statBlockH * 3f + rowGap * 2f
 
         val (cxNorm, cyNorm) = OverlayGeometry.clampCenter(
             normalizedCenterX,
@@ -205,6 +214,31 @@ object PhotoOverlayRenderer {
 
         // Draw Header with exact vertical-center alignment between icon and text
         var cursorY = top + padY
+        if (hasRoute) {
+            val normalizedPts = RouteSmoother.normalizeToUnitBox(session.routePoints, padding = 0.08f)
+            if (normalizedPts.size >= 2) {
+                val rx = alignedX(routeW)
+                val ry = cursorY
+                val routePath = Path().apply {
+                    normalizedPts.forEachIndexed { idx, (nx, ny) ->
+                        val px = rx + nx * routeW
+                        val py = ry + ny * routeH
+                        if (idx == 0) moveTo(px, py) else lineTo(px, py)
+                    }
+                }
+                val routePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = textColorArgb
+                    style = Paint.Style.STROKE
+                    strokeWidth = 2.2f * dp
+                    strokeCap = Paint.Cap.ROUND
+                    strokeJoin = Paint.Join.ROUND
+                    if (useShadow) setShadowLayer(2.5f * dp, 0f, 1f * dp, shadowColor)
+                }
+                canvas.drawPath(routePath, routePaint)
+            }
+            cursorY += routeH + routeGap
+        }
+
         val headerCenterY = cursorY + headerLineH / 2f
         val headerBaselineY = headerCenterY - (headerFm.ascent + headerFm.descent) / 2f
         val headerX = alignedX(headerTotalW)
@@ -318,13 +352,14 @@ object PhotoOverlayRenderer {
         textColorArgb: Int,
         backdropStyle: OverlayBackdropStyle,
         textAlignment: OverlayTextAlignment,
+        showRouteSilhouette: Boolean,
         overlayScale: Float,
         normalizedCenterX: Float,
         normalizedCenterY: Float
     ) {
         val outBitmap = renderToBitmap(
             context, sourceBitmap, session, language, textColorArgb,
-            backdropStyle, textAlignment, overlayScale, normalizedCenterX, normalizedCenterY
+            backdropStyle, textAlignment, showRouteSilhouette, overlayScale, normalizedCenterX, normalizedCenterY
         )
 
         val dir = File(context.cacheDir, "shared").apply { mkdirs() }
@@ -356,13 +391,14 @@ object PhotoOverlayRenderer {
         textColorArgb: Int,
         backdropStyle: OverlayBackdropStyle,
         textAlignment: OverlayTextAlignment,
+        showRouteSilhouette: Boolean,
         overlayScale: Float,
         normalizedCenterX: Float,
         normalizedCenterY: Float
     ): Boolean {
         val outBitmap = renderToBitmap(
             context, sourceBitmap, session, language, textColorArgb,
-            backdropStyle, textAlignment, overlayScale, normalizedCenterX, normalizedCenterY
+            backdropStyle, textAlignment, showRouteSilhouette, overlayScale, normalizedCenterX, normalizedCenterY
         )
         val ok = GallerySaver.savePngToGallery(
             context,

@@ -13,16 +13,23 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.DirectionsBike
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -31,13 +38,19 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.belajar.spoint.data.AppStringsProvider
+import com.belajar.spoint.data.AppUpdater
+import com.belajar.spoint.data.ReleaseInfo
 import com.belajar.spoint.data.SettingsStore
+import com.belajar.spoint.data.UpdateLevel
 import com.belajar.spoint.data.WorkoutDatabaseHelper
 import com.belajar.spoint.model.AppLanguage
 import com.belajar.spoint.model.WorkoutSession
@@ -51,6 +64,7 @@ import com.belajar.spoint.ui.screens.SummaryScreen
 import com.belajar.spoint.ui.screens.TrackScreen
 import com.belajar.spoint.ui.share.ShareCardRenderer
 import com.belajar.spoint.ui.theme.SpointTheme
+import kotlinx.coroutines.launch
 import java.io.File
 
 class MainActivity : ComponentActivity() {
@@ -66,9 +80,10 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun SpointApp() {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val engine = remember { WorkoutTrackerEngine.getInstance(context) }
     val dbHelper = remember { WorkoutDatabaseHelper(context) }
-    val settingsStore = remember { SettingsStore(context) }
+    val settingsStore = remember { SettingsStore.getInstance(context) }
 
     val snapshot by engine.snapshot.collectAsState()
     val themeMode by settingsStore.themeMode.collectAsState()
@@ -76,15 +91,59 @@ private fun SpointApp() {
     val language by settingsStore.language.collectAsState()
     val voiceCoachEnabled by settingsStore.voiceCoachEnabled.collectAsState()
     val countdownSeconds by settingsStore.countdownSeconds.collectAsState()
+    val recordRoutePolyline by settingsStore.recordRoutePolyline.collectAsState()
+
     val strings = remember(language) { AppStringsProvider.get(language) }
     val taglineSeed = remember { kotlin.random.Random.nextInt(1000) }
     val tagline = remember(language, taglineSeed) { AppStringsProvider.pickTagline(language, taglineSeed) }
+    val currentVersion = remember { AppUpdater.getCurrentVersionName(context) }
 
     var selectedTab by remember { mutableIntStateOf(0) }
     var activeSummary by remember { mutableStateOf<WorkoutSession?>(null) }
     var overlayPhotoUri by remember { mutableStateOf<Uri?>(null) }
     var pendingCameraUri by remember { mutableStateOf<Uri?>(null) }
     var sessions by remember { mutableStateOf(dbHelper.getAllSessions()) }
+
+    var latestRelease by remember { mutableStateOf<ReleaseInfo?>(null) }
+    var isCheckingUpdate by remember { mutableStateOf(false) }
+    var updateCheckError by remember { mutableStateOf(false) }
+    var isDownloadingUpdate by remember { mutableStateOf(false) }
+    var downloadProgress by remember { mutableIntStateOf(0) }
+    var majorUpdateDialogRelease by remember { mutableStateOf<ReleaseInfo?>(null) }
+
+    fun triggerCheckUpdate(silent: Boolean) {
+        scope.launch {
+            isCheckingUpdate = true
+            updateCheckError = false
+            val info = AppUpdater.checkLatestRelease(currentVersion)
+            isCheckingUpdate = false
+            if (info == null) {
+                if (!silent) updateCheckError = true
+            } else {
+                latestRelease = info
+                if (silent && info.level == UpdateLevel.MAJOR_RECOMMENDED &&
+                    info.tagName != settingsStore.getDismissedMajorTag()
+                ) {
+                    majorUpdateDialogRelease = info
+                }
+            }
+        }
+    }
+
+    fun startApkDownload(release: ReleaseInfo) {
+        val url = release.apkDownloadUrl ?: return
+        scope.launch {
+            isDownloadingUpdate = true
+            downloadProgress = 0
+            val ok = AppUpdater.downloadAndLaunchInstaller(context, url) { pct ->
+                downloadProgress = pct
+            }
+            isDownloadingUpdate = false
+            if (!ok) {
+                Toast.makeText(context, strings.updateCheckFailed, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
 
     fun checkLocationPermission(): Boolean {
         return ContextCompat.checkSelfPermission(
@@ -163,7 +222,7 @@ private fun SpointApp() {
 
     fun launchCameraCapture() {
         val camDir = File(context.cacheDir, "camera").apply { mkdirs() }
-        val photoFile = File(camDir, "spoint_cam_${System.currentTimeMillis()}.jpg")
+        val photoFile = File(camDir, "stadia_cam_${System.currentTimeMillis()}.jpg")
         val uri = FileProvider.getUriForFile(
             context,
             "${context.packageName}.fileprovider",
@@ -204,6 +263,9 @@ private fun SpointApp() {
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
         )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            perms.add(Manifest.permission.ACTIVITY_RECOGNITION)
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             perms.add(Manifest.permission.POST_NOTIFICATIONS)
         }
@@ -222,6 +284,14 @@ private fun SpointApp() {
         }
     }
 
+    LaunchedEffect(Unit) {
+        triggerCheckUpdate(silent = true)
+    }
+
+    LaunchedEffect(language) {
+        engine.prewarmVoiceLanguage(language)
+    }
+
     LaunchedEffect(hasLocationPermission) {
         if (hasLocationPermission) {
             engine.startGpsWarmup()
@@ -235,6 +305,55 @@ private fun SpointApp() {
     }
 
     SpointTheme(themeMode = themeMode) {
+        majorUpdateDialogRelease?.let { rel ->
+            AlertDialog(
+                onDismissRequest = {
+                    settingsStore.setDismissedMajorTag(rel.tagName)
+                    majorUpdateDialogRelease = null
+                },
+                title = { Text("${strings.majorUpdateDialogTitle} (${rel.tagName})") },
+                text = {
+                    Column {
+                        if (rel.releaseNotes.isNotBlank()) {
+                            Text(
+                                text = "${strings.whatsNewLabel}\n${rel.releaseNotes.take(260)}",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            Spacer(modifier = Modifier.height(10.dp))
+                        }
+                        Text(
+                            text = strings.majorUpdateBackupHint,
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        enabled = rel.apkDownloadUrl != null,
+                        onClick = {
+                            settingsStore.setDismissedMajorTag(rel.tagName)
+                            majorUpdateDialogRelease = null
+                            startApkDownload(rel)
+                        }
+                    ) {
+                        Text(strings.updateNowBtn)
+                    }
+                },
+                dismissButton = {
+                    TextButton(
+                        onClick = {
+                            settingsStore.setDismissedMajorTag(rel.tagName)
+                            majorUpdateDialogRelease = null
+                        }
+                    ) {
+                        Text(strings.updateLaterBtn)
+                    }
+                }
+            )
+        }
+
         val showBottomBar = activeSummary == null &&
             overlayPhotoUri == null &&
             snapshot.state == WorkoutState.IDLE
@@ -366,12 +485,22 @@ private fun SpointApp() {
                         themeMode = themeMode,
                         sensitivity = sensitivity,
                         voiceCoachEnabled = voiceCoachEnabled,
+                        recordRoutePolyline = recordRoutePolyline,
+                        currentVersionName = currentVersion,
+                        latestRelease = latestRelease,
+                        isCheckingUpdate = isCheckingUpdate,
+                        updateCheckError = updateCheckError,
+                        isDownloadingUpdate = isDownloadingUpdate,
+                        downloadProgress = downloadProgress,
                         onSelectLanguage = { settingsStore.setLanguage(it) },
                         onSelectTheme = { settingsStore.setThemeMode(it) },
                         onSelectSensitivity = { settingsStore.setSensitivity(it) },
                         onToggleVoiceCoach = { settingsStore.setVoiceCoachEnabled(it) },
+                        onToggleRecordRoute = { settingsStore.setRecordRoutePolyline(it) },
+                        onCheckForUpdate = { triggerCheckUpdate(silent = false) },
+                        onInstallUpdate = { rel -> startApkDownload(rel) },
                         onExportHistory = {
-                            exportJsonLauncher.launch("spoint_backup_${System.currentTimeMillis()}.json")
+                            exportJsonLauncher.launch("stadia_backup_${System.currentTimeMillis()}.json")
                         },
                         onImportHistory = {
                             importJsonLauncher.launch(arrayOf("application/json", "*/*"))

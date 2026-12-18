@@ -4,12 +4,12 @@
 
 ---
 
-## Fitur Utama (`v1.2.4`)
+## Fitur Utama (`v1.3.0`)
 
 - **3 Mode Olahraga Sejajar**:
   - **Bersepeda** (`km/j`) dengan *grace period* 12 detik di awal sesi.
   - **Berlari** (`pace /km`).
-  - **Jalan Kaki** (`pace /km`) dengan ambang *Auto-Pause* yang lebih rendah.
+  - **Jalan Kaki** (`pace /km`) dengan pendekatan **Hybrid (GPS + Sensor Langkah)** yang menghitung jarak GPS sekaligus mencatat jumlah langkah (*Steps*).
 - **Auto Switch & Lock Mode**:
   - Menggabungkan GPS (`LocationManager`) dan sensor gerak (`Accelerometer`) untuk jeda otomatis saat berhenti dan lanjut otomatis saat bergerak kembali.
   - **Filter Top Speed 3-Sampel**: Mencegah *spike* kecepatan palsu akibat *glitch* GPS sesaat.
@@ -30,6 +30,10 @@
 - **Riwayat, Rekor Pribadi & Backup JSON**:
   - Ringkasan 7 hari terakhir dan **Rekor Pribadi** (*Personal Best*: Jarak Terjauh, Kecepatan Maks, 1 KM Tercepat).
   - **Ekspor & Impor `.json`** anti-duplikat agar riwayat aman saat pindah perangkat atau update aplikasi.
+- **Route Polyline (Opsional, Full Offline)**:
+  - Rekam lintasan perjalanan dengan filter anti-noise dan penyederhanaan **Douglas-Peucker**, digambar di atas kanvas grid kotak-kotak matematika pada **Ringkasan Sesi**, thumbnail mini **Riwayat**, serta toggle siluet rute di **Overlay Foto**.
+- **In-App Update Checker (Opsional via GitHub Releases)**:
+  - Mengecek pembaruan dari GitHub Releases lengkap dengan ringkasan *What's New*, klasifikasi update kecil vs besar (dengan pengingat *Ekspor JSON*), dan tombol *Update Now* (tanpa memaksa).
 - **Dwibahasa & Tema Hijau Pastel**:
   - Pilihan bahasa **Indonesia / English** secara instan, plus tema **Terang / Gelap / Ikuti Sistem** dengan navigasi bawah 3 tab (*Olahraga*, *Riwayat*, *Pengaturan*).
 

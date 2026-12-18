@@ -12,17 +12,34 @@ android {
         applicationId = "com.belajar.stadia"
         minSdk = 26
         targetSdk = 34
-        versionCode = 9
-        versionName = "1.2.4"
+        versionCode = 10
+        versionName = "1.3.0"
 
         vectorDrawables {
             useSupportLibrary = true
         }
     }
 
+    val keystorePath = System.getenv("STADIA_KEYSTORE_PATH")
+    val hasReleaseKeystore = !keystorePath.isNullOrBlank() && file(keystorePath).exists()
+
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            create("release") {
+                storeFile = file(keystorePath!!)
+                storePassword = System.getenv("STADIA_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("STADIA_KEY_ALIAS")
+                keyPassword = System.getenv("STADIA_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

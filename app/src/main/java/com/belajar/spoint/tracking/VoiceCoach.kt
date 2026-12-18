@@ -43,6 +43,19 @@ class VoiceCoach(context: Context) {
         }
     }
 
+    fun prewarmLanguage(lang: AppLanguage) {
+        val engine = tts ?: return
+        if (!isReady) return
+        val locale = when (lang) {
+            AppLanguage.INDONESIAN -> Locale.forLanguageTag("id-ID")
+            AppLanguage.ENGLISH -> Locale.US
+        }
+        val res = engine.setLanguage(locale)
+        if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+            engine.language = Locale.US
+        }
+    }
+
     fun speakCountdownNumber(number: Int, lang: AppLanguage, enabled: Boolean) {
         if (!enabled) return
         speak(number.toString(), lang, TextToSpeech.QUEUE_FLUSH)
