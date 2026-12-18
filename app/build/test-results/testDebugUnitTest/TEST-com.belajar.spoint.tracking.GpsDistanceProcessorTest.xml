@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.belajar.spoint.tracking.GpsDistanceProcessorTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:10:36.070Z" hostname="DESKTOP-4NPIT7N" time="0.047">
+<testsuite name="com.belajar.spoint.tracking.GpsDistanceProcessorTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-18T12:33:22.913Z" hostname="DESKTOP-4NPIT7N" time="0.059">
   <properties/>
-  <testcase name="stationaryJitter_belowThreshold_isIgnored" classname="com.belajar.spoint.tracking.GpsDistanceProcessorTest" time="0.012"/>
-  <testcase name="oneKmRun_recordsSplitCorrectly" classname="com.belajar.spoint.tracking.GpsDistanceProcessorTest" time="0.014"/>
-  <testcase name="singleSampleSpeedSpike_isRejectedByMedianFilter" classname="com.belajar.spoint.tracking.GpsDistanceProcessorTest" time="0.004"/>
-  <testcase name="linear500mRun_withOfflineAccuracyFluctuations_tracksAccurately" classname="com.belajar.spoint.tracking.GpsDistanceProcessorTest" time="0.014"/>
-  <testcase name="teleportSpike_reanchors_soNextPointsStillCount" classname="com.belajar.spoint.tracking.GpsDistanceProcessorTest" time="0.001"/>
+  <testcase name="stationaryJitter_belowThreshold_isIgnored" classname="com.belajar.spoint.tracking.GpsDistanceProcessorTest" time="0.015"/>
+  <testcase name="oneKmRun_recordsSplitCorrectly" classname="com.belajar.spoint.tracking.GpsDistanceProcessorTest" time="0.018"/>
+  <testcase name="singleSampleSpeedSpike_isRejectedByMedianFilter" classname="com.belajar.spoint.tracking.GpsDistanceProcessorTest" time="0.008"/>
+  <testcase name="linear500mRun_withOfflineAccuracyFluctuations_tracksAccurately" classname="com.belajar.spoint.tracking.GpsDistanceProcessorTest" time="0.017"/>
+  <testcase name="teleportSpike_reanchors_soNextPointsStillCount" classname="com.belajar.spoint.tracking.GpsDistanceProcessorTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

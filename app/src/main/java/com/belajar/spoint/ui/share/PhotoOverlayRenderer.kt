@@ -25,6 +25,7 @@ import com.belajar.spoint.model.SportType
 import com.belajar.spoint.model.WorkoutSession
 import java.io.File
 import java.io.FileOutputStream
+import kotlin.math.roundToInt
 
 object PhotoOverlayRenderer {
 
@@ -87,9 +88,10 @@ object PhotoOverlayRenderer {
 
         val w = outBitmap.width.toFloat()
         val h = outBitmap.height.toFloat()
-        val minDim = minOf(w, h)
         val safeScale = OverlayGeometry.clampScale(overlayScale)
-        val scale = (minDim / 1080f) * safeScale
+
+        // Match Compose preview proportions relative to photo width (~328dp reference width)
+        val dp = (w / 328f) * safeScale
 
         val useShadow = backdropStyle == OverlayBackdropStyle.TRANSPARENT ||
             backdropStyle == OverlayBackdropStyle.OUTLINE ||
@@ -98,31 +100,35 @@ object PhotoOverlayRenderer {
 
         val headerPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = textColorArgb
-            textSize = 24f * scale
+            textSize = 10.5f * dp
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-            if (useShadow) setShadowLayer(6f * scale, 0f, 2f * scale, shadowColor)
+            if (useShadow) setShadowLayer(3f * dp, 0f, 1f * dp, shadowColor)
         }
         val labelPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = textColorArgb
             alpha = 215
-            textSize = 21f * scale
-            if (useShadow) setShadowLayer(5f * scale, 0f, 2f * scale, shadowColor)
+            textSize = 9.5f * dp
+            if (useShadow) setShadowLayer(2.5f * dp, 0f, 1f * dp, shadowColor)
         }
         val valuePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = textColorArgb
-            textSize = 42f * scale
+            textSize = 14f * dp
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-            if (useShadow) setShadowLayer(8f * scale, 0f, 2f * scale, shadowColor)
+            if (useShadow) setShadowLayer(3.5f * dp, 0f, 1f * dp, shadowColor)
         }
 
-        val padX = 28f * scale
-        val headerIconSize = 28f * scale
-        val headerGap = 8f * scale
+        val padX = 14f * dp
+        val padY = 10f * dp
+        val headerIconSize = 15f * dp
+        val headerGap = 6f * dp
         val headerText = "STADIA • ${session.sportType.label(language).uppercase()}"
         val headerTotalW = headerIconSize + headerGap + headerPaint.measureText(headerText)
 
-        val iconSize = 22f * scale
-        val labelGap = 6f * scale
+        val labelIconSize = 11f * dp
+        val labelGap = 3f * dp
+        val labelValueGap = 2f * dp
+        val headerToStatsGap = 6f * dp
+        val rowGap = 8f * dp
 
         val distVal = "${Formatters.formatDistanceKm(session.distanceMeters)} km"
         val timeVal = Formatters.formatDurationReadable(session.movingSeconds, language)
@@ -131,16 +137,26 @@ object PhotoOverlayRenderer {
 
         val maxContentW = maxOf(
             headerTotalW,
-            iconSize + labelGap + labelPaint.measureText(strings.overlayDistShort),
-            iconSize + labelGap + labelPaint.measureText(strings.overlayTimeShort),
-            iconSize + labelGap + labelPaint.measureText(avgLabel),
+            labelIconSize + labelGap + labelPaint.measureText(strings.overlayDistShort),
+            labelIconSize + labelGap + labelPaint.measureText(strings.overlayTimeShort),
+            labelIconSize + labelGap + labelPaint.measureText(avgLabel),
             valuePaint.measureText(distVal),
             valuePaint.measureText(timeVal),
             valuePaint.measureText(avgVal)
         )
 
-        val boxWidth = (maxContentW + padX * 2f).coerceIn(200f * scale, w * 0.88f)
-        val boxHeight = 365f * scale
+        val headerFm = headerPaint.fontMetrics
+        val labelFm = labelPaint.fontMetrics
+        val valueFm = valuePaint.fontMetrics
+
+        val headerLineH = maxOf(headerIconSize, headerFm.descent - headerFm.ascent)
+        val labelLineH = maxOf(labelIconSize, labelFm.descent - labelFm.ascent)
+        val valueLineH = valueFm.descent - valueFm.ascent
+        val statBlockH = labelLineH + labelValueGap + valueLineH
+
+        val boxWidth = (maxContentW + padX * 2f).coerceIn(110f * dp, w * 0.88f)
+        val boxHeight = padY * 2f + headerLineH + headerToStatsGap + statBlockH * 3f + rowGap * 2f
+
         val (cxNorm, cyNorm) = OverlayGeometry.clampCenter(
             normalizedCenterX,
             normalizedCenterY,
@@ -155,7 +171,7 @@ object PhotoOverlayRenderer {
         val right = centerX + boxWidth / 2f
         val bottom = centerY + boxHeight / 2f
         val rect = RectF(left, top, right, bottom)
-        val corner = 26f * scale
+        val corner = 14f * dp
 
         when (backdropStyle) {
             OverlayBackdropStyle.TRANSPARENT -> Unit
@@ -171,13 +187,13 @@ object PhotoOverlayRenderer {
                 val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     color = textColorArgb
                     style = Paint.Style.STROKE
-                    strokeWidth = 4f * scale
+                    strokeWidth = 1.5f * dp
                     alpha = 210
                 }
                 canvas.drawRoundRect(rect, corner, corner, strokePaint)
             }
             OverlayBackdropStyle.GLASSMORPHISM -> {
-                drawGlassmorphismBackdrop(canvas, sourceBitmap, rect, corner, scale)
+                drawGlassmorphismBackdrop(canvas, sourceBitmap, rect, corner, dp)
             }
         }
 
@@ -187,7 +203,10 @@ object PhotoOverlayRenderer {
             OverlayTextAlignment.RIGHT -> right - padX - contentWidth
         }
 
-        val headerY = top + 44f * scale
+        // Draw Header with exact vertical-center alignment between icon and text
+        var cursorY = top + padY
+        val headerCenterY = cursorY + headerLineH / 2f
+        val headerBaselineY = headerCenterY - (headerFm.ascent + headerFm.descent) / 2f
         val headerX = alignedX(headerTotalW)
         val sportIconRes = when (session.sportType) {
             SportType.CYCLING -> R.drawable.ic_sport_bike
@@ -196,34 +215,48 @@ object PhotoOverlayRenderer {
         }
         drawTintedIcon(
             context, canvas, sportIconRes,
-            left = headerX.toInt(),
-            top = (headerY - 24f * scale).toInt(),
-            sizePx = headerIconSize.toInt(),
+            left = headerX.roundToInt(),
+            top = (headerCenterY - headerIconSize / 2f).roundToInt(),
+            sizePx = headerIconSize.roundToInt(),
             tintColor = textColorArgb
         )
-        canvas.drawText(headerText, headerX + headerIconSize + headerGap, headerY, headerPaint)
+        canvas.drawText(headerText, headerX + headerIconSize + headerGap, headerBaselineY, headerPaint)
 
-        val rowStep = 94f * scale
-        val firstLabelY = top + 96f * scale
+        cursorY += headerLineH + headerToStatsGap
 
-        drawStatRow(
-            context, canvas, R.drawable.ic_stat_location,
-            strings.overlayDistShort, distVal,
-            ::alignedX, firstLabelY, firstLabelY + 44f * scale,
-            iconSize, labelGap, scale, textColorArgb, labelPaint, valuePaint
+        // Draw 3 vertical stats with exact vertical-center alignment between label icons and text
+        val items = listOf(
+            Triple(R.drawable.ic_stat_location, strings.overlayDistShort, distVal),
+            Triple(R.drawable.ic_stat_timer, strings.overlayTimeShort, timeVal),
+            Triple(R.drawable.ic_stat_speed, avgLabel, avgVal)
         )
-        drawStatRow(
-            context, canvas, R.drawable.ic_stat_timer,
-            strings.overlayTimeShort, timeVal,
-            ::alignedX, firstLabelY + rowStep, firstLabelY + rowStep + 44f * scale,
-            iconSize, labelGap, scale, textColorArgb, labelPaint, valuePaint
-        )
-        drawStatRow(
-            context, canvas, R.drawable.ic_stat_speed,
-            avgLabel, avgVal,
-            ::alignedX, firstLabelY + rowStep * 2f, firstLabelY + rowStep * 2f + 44f * scale,
-            iconSize, labelGap, scale, textColorArgb, labelPaint, valuePaint
-        )
+
+        items.forEachIndexed { index, (iconRes, label, value) ->
+            val labelCenterY = cursorY + labelLineH / 2f
+            val labelBaselineY = labelCenterY - (labelFm.ascent + labelFm.descent) / 2f
+            val labelTotalW = labelIconSize + labelGap + labelPaint.measureText(label)
+            val lx = alignedX(labelTotalW)
+
+            drawTintedIcon(
+                context, canvas, iconRes,
+                left = lx.roundToInt(),
+                top = (labelCenterY - labelIconSize / 2f).roundToInt(),
+                sizePx = labelIconSize.roundToInt(),
+                tintColor = textColorArgb
+            )
+            canvas.drawText(label, lx + labelIconSize + labelGap, labelBaselineY, labelPaint)
+
+            val valueTopY = cursorY + labelLineH + labelValueGap
+            val valueCenterY = valueTopY + valueLineH / 2f
+            val valueBaselineY = valueCenterY - (valueFm.ascent + valueFm.descent) / 2f
+            val vx = alignedX(valuePaint.measureText(value))
+            canvas.drawText(value, vx, valueBaselineY, valuePaint)
+
+            cursorY += statBlockH
+            if (index < items.lastIndex) {
+                cursorY += rowGap
+            }
+        }
 
         return outBitmap
     }
@@ -233,7 +266,7 @@ object PhotoOverlayRenderer {
         sourceBitmap: Bitmap,
         rect: RectF,
         corner: Float,
-        scale: Float
+        dp: Float
     ) {
         val srcRect = Rect(
             rect.left.toInt().coerceIn(0, sourceBitmap.width - 1),
@@ -272,7 +305,7 @@ object PhotoOverlayRenderer {
         val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = 0x72FFFFFF
             style = Paint.Style.STROKE
-            strokeWidth = 3f * scale
+            strokeWidth = 1.2f * dp
         }
         canvas.drawRoundRect(rect, corner, corner, borderPaint)
     }
@@ -338,37 +371,6 @@ object PhotoOverlayRenderer {
         )
         outBitmap.recycle()
         return ok
-    }
-
-    private fun drawStatRow(
-        context: Context,
-        canvas: Canvas,
-        iconRes: Int,
-        label: String,
-        value: String,
-        alignedX: (Float) -> Float,
-        labelY: Float,
-        valueY: Float,
-        iconSize: Float,
-        labelGap: Float,
-        scale: Float,
-        tint: Int,
-        labelPaint: TextPaint,
-        valuePaint: TextPaint
-    ) {
-        val labelTotalW = iconSize + labelGap + labelPaint.measureText(label)
-        val lx = alignedX(labelTotalW)
-        drawTintedIcon(
-            context, canvas, iconRes,
-            left = lx.toInt(),
-            top = (labelY - 20f * scale).toInt(),
-            sizePx = iconSize.toInt(),
-            tintColor = tint
-        )
-        canvas.drawText(label, lx + iconSize + labelGap, labelY, labelPaint)
-
-        val vx = alignedX(valuePaint.measureText(value))
-        canvas.drawText(value, vx, valueY, valuePaint)
     }
 
     private fun drawTintedIcon(

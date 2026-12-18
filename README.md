@@ -4,7 +4,7 @@
 
 ---
 
-## Fitur Utama (`v1.2.3`)
+## Fitur Utama (`v1.2.4`)
 
 - **3 Mode Olahraga Sejajar**:
   - **Bersepeda** (`km/j`) dengan *grace period* 12 detik di awal sesi.
